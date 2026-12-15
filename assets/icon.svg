@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="112" fill="#1B1F2A"/>
+<g fill="none" stroke-width="46" transform="rotate(-90 256 256)">
+<circle cx="256" cy="256" r="156" stroke="#FFB899" stroke-dasharray="166.6 813.5" stroke-dashoffset="-14.7"/>
+<circle cx="256" cy="256" r="156" stroke="#9EC5FF" stroke-dasharray="166.6 813.5" stroke-dashoffset="-210.7"/>
+<circle cx="256" cy="256" r="156" stroke="#FFE07A" stroke-dasharray="166.6 813.5" stroke-dashoffset="-406.8"/>
+<circle cx="256" cy="256" r="156" stroke="#9CDBA8" stroke-dasharray="166.6 813.5" stroke-dashoffset="-602.8"/>
+<circle cx="256" cy="256" r="156" stroke="#CDB2F2" stroke-dasharray="166.6 813.5" stroke-dashoffset="-798.8"/>
+</g>
+<circle cx="256" cy="256" r="106" fill="#FBFAF7"/>
+<g fill="#1B1F2A">
+<rect x="203" y="182" width="9" height="62" rx="4.5"/>
+<rect x="218" y="182" width="9" height="62" rx="4.5"/>
+<rect x="233" y="182" width="9" height="62" rx="4.5"/>
+<rect x="203" y="226" width="39" height="30" rx="14"/>
+<rect x="214" y="240" width="17" height="92" rx="8.5"/>
+<path d="M281 182c22 8 32 36 32 76h-32z"/>
+<rect x="281" y="240" width="17" height="92" rx="8.5"/>
+</g>
+</svg>

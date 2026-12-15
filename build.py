@@ -1,78 +1,189 @@
 #!/usr/bin/env python3
-"""Bygger docs/ fra uker/*.json. Kjør: python3 build.py"""
+"""Bygger docs/ fra uker/*.json og assets/. Kjør: python3 build.py"""
 import json, glob, os, html, shutil
 
 e = html.escape
+
+# Dagfarger: (bakgrunn, tekst) i lyst og mørkt tema. Samme rekkefølge som i logoen.
+FARGER = [
+    ("#FFE3D6", "#9A3412", "#3A241B", "#FFB899"),
+    ("#DCEBFF", "#1E40AF", "#1C2A40", "#9EC5FF"),
+    ("#FFF1C2", "#854D0E", "#362D14", "#FFE07A"),
+    ("#E0F2E3", "#166534", "#1B3222", "#9CDBA8"),
+    ("#EEE3FA", "#6B21A8", "#2C2140", "#CDB2F2"),
+    ("#FCE1EC", "#9D174D", "#3A1C29", "#F9A8D4"),
+    ("#D7F2F0", "#115E59", "#173230", "#7DD3C8"),
+]
+lys = "".join(f".c{i}{{--b:{b};--i:{t}}}" for i, (b, t, _, _) in enumerate(FARGER))
+mork = "".join(f".c{i}{{--b:{b};--i:{t}}}" for i, (_, _, b, t) in enumerate(FARGER))
+
 CSS = """
-:root{--bg:#f6f5f1;--c:#fff;--t:#1f2421;--m:#626a65;--l:#e2e0d8;--a:#2f6b4f}
-@media(prefers-color-scheme:dark){:root{--bg:#141715;--c:#1e2320;--t:#e8ece9;--m:#9da8a1;--l:#323a35;--a:#7fc4a0}}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.5 system-ui,sans-serif}
-main{max-width:720px;margin:auto;padding:20px 16px 60px}h1{margin:0;font-size:1.6rem}h2{margin:32px 0 12px;color:var(--a)}h3{margin:0 0 6px}h4{margin:14px 0 4px}
-nav{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}nav a{border:1px solid var(--a);color:var(--a);border-radius:20px;padding:6px 14px;text-decoration:none}
-.card,.day{background:var(--c);border:1px solid var(--l);border-radius:12px;padding:14px;margin-bottom:10px}
-.day{display:block;color:inherit;text-decoration:none}.day b{display:block}.day em{display:block;color:var(--a);font-size:.9rem}
-.w,.meta,small{color:var(--m);font-size:.85rem;margin:0}.w{display:flex;justify-content:space-between}
-label{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--l);align-items:center}label span{flex:1}q{quotes:none;color:var(--m);font-size:.9rem;text-align:right}
-input{width:20px;height:20px;accent-color:var(--a)}input:checked+span{text-decoration:line-through;color:var(--m)}
-details{margin-top:32px}summary{cursor:pointer;color:var(--a);font-size:1.5rem;font-weight:700;margin-bottom:12px}
-main>p>a{color:var(--a)}
-ul,ol{margin:0;padding-left:22px}li{margin-bottom:4px}"""
+:root{--bg:#FBFAF7;--c:#fff;--t:#1B1F2A;--m:#4B5263;--l:#E6E7EB;--p:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#12141A;--c:#1B1F2A;--t:#EEF0F4;--m:#A3A9B8;--l:#2C313D;--p:#12141A}%MORK%}
+%LYS%
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--t);font:500 16px/1.5 ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}
+main{max-width:1280px;margin:auto;padding:max(24px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 64px max(16px,env(safe-area-inset-left))}
+.top{display:flex;align-items:center;gap:12px}.top>div{min-width:0}
+.logo{width:44px;height:44px;border-radius:11px}
+h1{margin:0;font-size:28px;line-height:1.1;font-weight:900}
+.sub{margin:2px 0 0;color:var(--m);font-weight:700;font-size:15px}.sub span{white-space:nowrap}
+.top>a{margin-left:auto;font-weight:800;font-size:15px;text-decoration:none;padding:10px 0;white-space:nowrap}
+.days{display:grid;gap:12px;margin-top:20px}
+.day{display:flex;gap:14px;align-items:center;background:var(--b);border-radius:20px;padding:14px 16px;text-decoration:none}
+.x{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.dag{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--i)}
+.rett{font-size:18px;font-weight:800;line-height:1.2}
+.alt{font-size:13px;font-weight:600;color:var(--m)}
+.tid{font-size:13px;font-weight:800;background:var(--p);border-radius:999px;padding:6px 10px;white-space:nowrap}
+.se{display:none}
+@media(min-width:700px){
+main{padding-left:40px;padding-right:40px}h1{font-size:36px}.logo{width:52px;height:52px;border-radius:13px}
+.days{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.day{flex-direction:column;align-items:stretch;gap:10px;padding:18px;min-height:240px}
+.x{flex:none;gap:10px}.rett{font-size:20px;hyphens:auto}.tid{align-self:flex-start}
+.se{display:block;margin-top:auto;font-size:14px;font-weight:800;color:var(--i)}}
+@media(min-width:1180px){.days{grid-template-columns:repeat(var(--n),minmax(0,1fr))}.n7 .rett{font-size:18px}}
+.card{background:var(--c);border:1px solid var(--l);border-radius:22px;padding:18px 20px}
+details.card{margin-top:24px;padding:0}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:18px 20px;font-size:22px;font-weight:900}
+summary::-webkit-details-marker{display:none}
+summary svg{transition:transform .2s}details[open] summary svg{transform:rotate(180deg)}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px 28px;padding:0 20px 20px}
+.shop h3{margin:10px 0 2px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--m)}
+label{display:flex;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--l);font-weight:600;font-size:15px;cursor:pointer}
+label span{flex:1}q{quotes:none;color:var(--m);font-size:14px;text-align:right}
+input{width:20px;height:20px;margin:0;accent-color:var(--t)}input:checked+span{text-decoration:line-through;color:var(--m)}
+h2{margin:36px 0 14px;font-size:24px;font-weight:900}
+.rec{display:grid;gap:14px}
+@media(min-width:900px){.rec{grid-template-columns:repeat(2,minmax(0,1fr))}}
+article{scroll-margin-top:16px}
+.tag{display:inline-block;background:var(--b);color:var(--i);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+article h3{margin:10px 0 2px;font-size:22px;font-weight:900;line-height:1.2}
+.meta{margin:0;color:var(--m);font-size:14px;font-weight:600}
+h4{margin:16px 0 6px;font-size:15px;font-weight:800}
+ul,ol{margin:0;padding-left:22px}li{margin-bottom:6px}
+.opp{display:inline-block;margin-top:12px;font-size:14px;font-weight:800;color:var(--m);text-decoration:none}
+.uker{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.uker a{display:block;font-weight:800;text-decoration:none;padding:16px 20px}
+""".replace("%MORK%", mork).replace("%LYS%", lys)
 
-def head(title):
-    return (f'<!DOCTYPE html><html lang="no"><head><meta charset="utf-8">'
-            f'<meta name="viewport" content="width=device-width,initial-scale=1">'
-            f'<title>{e(title)}</title><style>{CSS}</style></head><body><main>')
+CHEVRON = ('<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+           'stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>')
 
-def week_page(w, slug):
+MANIFEST = {
+    "name": "Ukemeny", "short_name": "Ukemeny", "lang": "no",
+    "start_url": "./", "scope": "./", "display": "standalone",
+    "background_color": "#FBFAF7", "theme_color": "#FBFAF7",
+    "icons": [
+        {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+        {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+        {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+    ],
+}
+
+# Nett først, cache som reserve: alltid nyeste meny, men handlelisten virker uten dekning.
+SW = """self.addEventListener('install',()=>self.skipWaiting());
+self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;
+e.respondWith(fetch(e.request).then(r=>{if(r.ok){const c=r.clone();caches.open('ukemeny').then(x=>x.put(e.request,c))}return r})
+.catch(()=>caches.match(e.request,{ignoreSearch:true})))});
+"""
+
+
+def head(title, p):
+    return ('<!DOCTYPE html><html lang="no"><head><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
+            f'<title>{e(title)}</title>'
+            f'<link rel="manifest" href="{p}manifest.webmanifest">'
+            f'<link rel="icon" href="{p}icon.svg" type="image/svg+xml">'
+            f'<link rel="apple-touch-icon" href="{p}icon-180.png">'
+            '<meta name="apple-mobile-web-app-capable" content="yes">'
+            '<meta name="mobile-web-app-capable" content="yes">'
+            '<meta name="apple-mobile-web-app-title" content="Ukemeny">'
+            '<meta name="theme-color" content="#FBFAF7" media="(prefers-color-scheme: light)">'
+            '<meta name="theme-color" content="#12141A" media="(prefers-color-scheme: dark)">'
+            f'<style>{CSS}</style></head><body><main>')
+
+
+def week_page(w, slug, p, alle, uker=""):
     D = w["dager"]; S = w["handleliste"]
-    default_p = w.get("personer", "")
-    rows = "".join(
-        f'<a class="day" href="#d{i}"><span class="w">{e(d["dag"])}<small>{e(d.get("personer", default_p))}</small></span>'
-        f'<b>{e(d["rett"])}</b>'
-        + (f'<em>Alternativ: {e(d["alternativ"])}</em>' if d.get("alternativ", "Samme") != "Samme" else "")
-        + "</a>" for i, d in enumerate(D))
+    pers = {d.get("personer", w.get("personer", "")) for d in D}
+    felles = pers.pop() if len(pers) == 1 else ""
+    dato = w["tittel"].removeprefix("Ukemeny ").strip()
+    alt = lambda d: d.get("alternativ", "Samme") != "Samme"
+
+    tiles = "".join(
+        f'<a class="day c{i % 7}" href="#d{i}"><span class="x"><span class="dag">{e(d["dag"])}</span>'
+        f'<span class="rett">{e(d["rett"])}</span>'
+        + (f'<span class="alt">Alternativ: {e(d["alternativ"])}</span>' if alt(d) else "")
+        + ("" if felles else f'<span class="alt">{e(d.get("personer", ""))}</span>')
+        + f'</span><span class="tid">{e(d["tid"])}</span><span class="se">Se oppskrift →</span></a>'
+        for i, d in enumerate(D))
+
     shop = ""; n = 0
     for k, v in S.items():
-        shop += f"<div class='card'><h3>{e(k)}</h3>"
+        shop += f"<div><h3>{e(k)}</h3>"
         for a, q in v:
             shop += f"<label><input type='checkbox' id='c{n}'><span>{e(a)}</span><q>{e(q)}</q></label>"; n += 1
         shop += "</div>"
+
     rec = "".join(
-        f"<article class='card' id='d{i}'><p class='meta'>{e(d['dag'])} · {e(d.get('personer', default_p))} · {e(d['tid'])}</p>"
+        f"<article class='card c{i % 7}' id='d{i}'><span class='tag'>{e(d['dag'])}</span>"
         f"<h3>{e(d['rett'])}</h3>"
-        + (f"<p class='meta'>Alternativ: {e(d['alternativ'])}</p>" if d.get("alternativ", "Samme") != "Samme" else "")
+        f"<p class='meta'>{e(d['tid'])}" + ("" if felles else f" · {e(d.get('personer', ''))}") + "</p>"
+        + (f"<p class='meta'>Alternativ: {e(d['alternativ'])}</p>" if alt(d) else "")
         + "<h4>Ingredienser</h4><ul>" + "".join(f"<li>{e(x)}</li>" for x in d["ingredienser"])
-        + "</ul><h4>Fremgangsmåte</h4><ol>" + "".join(f"<li>{e(x)}</li>" for x in d["steg"]) + "</ol></article>"
+        + "</ul><h4>Fremgangsmåte</h4><ol>" + "".join(f"<li>{e(x)}</li>" for x in d["steg"])
+        + "</ol><a class='opp' href='#top'>↑ Til ukeplanen</a></article>"
         for i, d in enumerate(D))
+
     js = ("function o(){if(location.hash==='#handle')document.getElementById('handle').open=true}"
           "addEventListener('hashchange',o);o();"
-          "document.querySelector('a[href=\"#handle\"]').onclick=function(){document.getElementById('handle').open=true};"
           f"var K='meny-{slug}';var s={{}};try{{s=JSON.parse(localStorage.getItem(K))||{{}}}}catch(e){{}}"
           "document.querySelectorAll('input').forEach(function(b){b.checked=!!s[b.id];b.onchange=function(){s[b.id]=b.checked;"
-          "try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}}});")
-    return (head(w["tittel"]) + f'<p><a href="../">← Alle uker</a></p><h1>{e(w["tittel"])}</h1>'
-            '<nav><a href="#oversikt">Oversikt</a><a href="#handle">Handleliste</a><a href="#oppskrifter">Oppskrifter</a></nav>'
-            f'<h2 id="oversikt">Oversikt</h2>{rows}'
-            f'<details id="handle"><summary>Handleliste</summary>{shop}</details>'
-            f'<h2 id="oppskrifter">Oppskrifter</h2>{rec}</main><script>{js}</script></body></html>')
+          "try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}}});"
+          f"if('serviceWorker' in navigator)navigator.serviceWorker.register('{p}sw.js');")
+
+    n_cls = " n7" if len(D) > 5 else ""
+    return (head("Ukemeny – " + dato, p)
+            + f'<header class="top" id="top"><img class="logo" src="{p}icon.svg" alt="">'
+            f'<div><h1>Ukas middager</h1><p class="sub"><span>{e(dato)}</span>' + (f" · <span>{e(felles)}</span>" if felles else "") + '</p></div>'
+            f'<a href="{alle}">Alle uker →</a></header>'
+            f'<div class="days{n_cls}" style="--n:{len(D)}">{tiles}</div>'
+            f'<details class="card" id="handle"><summary>Handleliste {CHEVRON}</summary><div class="shop">{shop}</div></details>'
+            f'<h2>Oppskrifter</h2><div class="rec">{rec}</div>{uker}'
+            f'</main><script>{js}</script></body></html>')
+
 
 def main():
     root = os.path.dirname(os.path.abspath(__file__))
     out = os.path.join(root, "docs")
     for d in glob.glob(os.path.join(out, "*/")):
         shutil.rmtree(d)
+    for f in glob.glob(os.path.join(root, "assets", "*")):
+        shutil.copy(f, out)
     files = sorted(glob.glob(os.path.join(root, "uker", "*.json")), reverse=True)
-    links = ""
-    for f in files:
-        slug = os.path.splitext(os.path.basename(f))[0]
-        w = json.load(open(f, encoding="utf-8"))
+    weeks = [(os.path.splitext(os.path.basename(f))[0], json.load(open(f, encoding="utf-8"))) for f in files]
+
+    links = "".join(f'<a class="card" href="{s}/">{e(w["tittel"].removeprefix("Ukemeny ").strip())}</a>'
+                    for s, w in weeks)
+    uker = f'<h2 id="uker">Alle uker</h2><div class="uker">{links}</div>'
+
+    for slug, w in weeks:
         os.makedirs(os.path.join(out, slug), exist_ok=True)
-        open(os.path.join(out, slug, "index.html"), "w", encoding="utf-8").write(week_page(w, slug))
-        links += f'<a class="day" href="{slug}/"><b>{e(w["tittel"])}</b></a>'
-    open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(
-        head("Ukemeny") + f"<h1>Ukemeny</h1><h2>Uker</h2>{links}</main></body></html>")
+        open(os.path.join(out, slug, "index.html"), "w", encoding="utf-8").write(
+            week_page(w, slug, "../", "../#uker"))
+    # Forsiden (og hjemskjerm-appen) viser nyeste uke, med alle uker nederst.
+    slug, w = weeks[0]
+    open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(week_page(w, slug, "", "#uker", uker))
+    open(os.path.join(out, "manifest.webmanifest"), "w", encoding="utf-8").write(
+        json.dumps(MANIFEST, ensure_ascii=False, indent=1))
+    open(os.path.join(out, "sw.js"), "w", encoding="utf-8").write(SW)
     open(os.path.join(out, ".nojekyll"), "w").close()
-    print(f"Bygget {len(files)} uker")
+    print(f"Bygget {len(weeks)} uker")
+
 
 if __name__ == "__main__":
     main()

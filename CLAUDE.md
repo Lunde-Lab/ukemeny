@@ -1,6 +1,6 @@
 # Ukemeny
 
-Middagsplaner som statiske sider på GitHub Pages. Data ligger i `uker/*.json`, `build.py` genererer `docs/`.
+Middagsplaner som statiske sider på GitHub Pages. Data ligger i `uker/*.json`, `build.py` genererer `docs/`. Logo og hjemskjerm-ikoner ligger i `assets/` og kopieres til `docs/`. Forsiden viser alltid nyeste uke.
 
 ## Lage ny uke
 1. Spør bare om det som mangler: hvilke dager og hvor mange voksne/barn per dag.
