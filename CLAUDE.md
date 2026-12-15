@@ -10,9 +10,11 @@ Middagsplaner som statiske sider på GitHub Pages. Data ligger i `uker/*.json`, 
 
 ## Allergier (gjelder all mat)
 - Alt felles er **uten nøtter** og **uten egg**.
-- Én voksen tåler ikke egg, sjømat (inkl. fisk) eller fjørkre.
-- Ett barn tåler ikke egg. Begge barna tåler ikke nøtter.
-- Fisk og kylling går fint til barn og den andre voksne. Da får den allergiske voksne et eget alternativ (svin, storfe eller vegetar) med samme tilbehør. Skriv alternativet i feltet `alternativ`, ellers `"Samme"`.
+- Yngste barn: allergisk mot egg og nøtter.
+- Eldste barn: allergisk mot nøtter.
+- Den allergiske voksne: allergisk mot sjømat (inkl. fisk), fjørkre og egg. Litt egg i noe annet går fint (f.eks. majones), men ikke egg som hovedingrediens.
+- Felles mat er likevel uten egg, på grunn av yngste barn.
+- Fisk og kylling går fint til barna og den andre voksne. Da får den allergiske voksne et eget alternativ (svin, storfe eller vegetar) med samme tilbehør. Skriv alternativet i feltet `alternativ`, ellers `"Samme"`.
 - Ikke nevn navn på personer i filene. Siden er offentlig tilgjengelig.
 
 ## Stil
