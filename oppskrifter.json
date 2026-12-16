@@ -311,7 +311,7 @@
  },
  {
   "rett": "Pizza med skinke og ost",
-  "stjerne": false,
+  "stjerne": true,
   "likte_ikke": false,
   "tid": "ca. 20 min",
   "personer": "2 voksne, 2 barn",
