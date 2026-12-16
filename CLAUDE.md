@@ -10,7 +10,7 @@ Middagsplaner som statiske sider på GitHub Pages. Data ligger i `uker/*.json`, 
 ## Lage ny uke
 1. Spør bare om det som mangler: hvilke dager. Antall personer er alltid **2 voksne og yngste barn** (`"2 voksne, 1 barn"`), med mindre brukeren sier at eldste barn er med (da `"2 voksne, 2 barn"`, og husk at begge barna tåler ikke nøtter). Ikke spør om antall personer.
    Se først i `oppskrifter.json`: foreslå gjerne stjernemerkede retter og retter som ikke er brukt på en stund (se `brukt`), og gjenbruk oppskriften i stedet for å lage ny. Skaler mengdene til antall personer (se `personer`), og sjekk at alternativet for allergisk voksen fortsatt passer. Lag nye retter bare når biblioteket ikke har noe passende.
-2. Foreslå planen som en kort tabell i svaret først (dag, middag, alternativ for allergisk voksen). Lag **ikke** filer før brukeren har godkjent.
+2. Foreslå planen som en kort tabell i svaret først (dag, middag, alternativ for allergisk voksen), med en kort næringsmerknad under (se «Næring»). Lag **ikke** filer før brukeren har godkjent.
 3. Når planen er godkjent: lag `uker/ÅÅÅÅ-MM-DD.json` (dato for første dag), samme format som de eksisterende filene.
 4. Kjør `python3 build.py`, sjekk at `docs/` ser riktig ut, commit og push til `main`. GitHub Pages publiserer fra `main` / `docs`.
 
@@ -21,6 +21,16 @@ Middagsplaner som statiske sider på GitHub Pages. Data ligger i `uker/*.json`, 
 - Den allergiske voksne: allergisk mot sjømat (inkl. fisk), fjørkre og egg. Selv tåler vedkommende litt egg, men det brukes ikke, fordi maten alltid er uten egg (yngste barn).
 - Fisk og kylling går fint til barna og den andre voksne. Da får den allergiske voksne et eget alternativ (svin, storfe eller vegetar) med samme tilbehør. Skriv alternativet i feltet `alternativ`, ellers `"Samme"`.
 - Ikke nevn navn på personer i filene. Siden er offentlig tilgjengelig.
+
+## Næring (sjekk hver ukeplan mot dette)
+Basert på Helsedirektoratets kostråd og tallerkenmodellen. Gjelder uken som helhet, ikke strengt for hver dag. **Alt skal føles naturlig for retten**: ikke tving inn tilbehør som ikke hører til (f.eks. brokkoli ved siden av pizza). Grønnsaker kommer heller inn i selve retten: i sausen, i fyllet, på pizzaen, eller som tilbehør som passer til.
+- Hver middag har en proteinkilde, karbohydrater (helst poteter, fullkorn/grov pasta eller ris) og grønnsaker, på den måten som passer retten.
+- Fisk til middag 2–3 ganger i uken, minst én gang fet fisk (laks, ørret, makrell). Fisken er for barna og den andre voksne. Den allergiske voksne får alternativ som vanlig.
+- Begrens rødt kjøtt (kjøttdeig, svin, storfe) og bearbeidet kjøtt (skinke, pølser, bacon): ca. 350 g tilberedt rødt kjøtt per person per uke er rådet. Velg heller fisk, kylling og bønner/linser.
+- Maks én «tung» rett i uken (pizza, lasagne, burger, pølser), og ikke flere dager på rad.
+- Variasjon: ikke de samme grønnsakene hver dag.
+- **Den allergiske voksne** får mer rødt kjøtt enn anbefalt, siden fisk og fjørkre er utelukket. Tell det ikke mot grensen for vedkommende. Der det er naturlig, bruk **vegetar** som alternativ (f.eks. taco med bønner, linsegryte, pasta med grønnsakssaus) for å få ned rødt kjøtt. Vegetaralternativet er også uten egg og nøtter.
+- Kontroller tallene mot Helsedirektoratets gjeldende kostråd hvis det er tvil.
 
 ## Stil
 - Norsk, kort og direkte.
