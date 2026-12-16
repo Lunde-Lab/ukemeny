@@ -5,6 +5,7 @@ Middagsplaner som statiske sider på GitHub Pages. Data ligger i `uker/*.json`, 
 ## Oppskriftsbibliotek
 - `oppskrifter.json` samler alle retter fra `uker/*.json` (oppskrift, tid, alternativ, hvilke uker den er brukt, og `stjerne`). `build.py` legger nye retter inn automatisk og beholder stjernene, så filen trenger sjelden redigeres for hånd.
 - **Stjerne:** når brukeren sier at barna likte en rett, sett `"stjerne": true` for den i `oppskrifter.json`, kjør `python3 build.py`, commit og push. Stjernen vises på siden. Fjern den med `false` hvis brukeren angrer.
+- **Likte ikke:** retter med `"likte_ikke": true` skal ikke foreslås igjen. Sett det når brukeren sier at barna ikke liker en rett.
 
 ## Lage ny uke
 1. Spør bare om det som mangler: hvilke dager. Antall personer er alltid **2 voksne og yngste barn** (`"2 voksne, 1 barn"`), med mindre brukeren sier at eldste barn er med (da `"2 voksne, 2 barn"`, og husk at begge barna tåler ikke nøtter). Ikke spør om antall personer.

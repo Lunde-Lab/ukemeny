@@ -22,13 +22,13 @@
    "Tilsett tomater, skyllede bønner, tomatpuré og krydder. Småkok i ca. 20 minutter.",
    "Smak til med salt og pepper. Server med ris og rømme."
   ],
-  "brukt": [
-   "2026-12-16"
-  ]
+  "brukt": [],
+  "likte_ikke": true
  },
  {
   "rett": "Fredagstaco",
   "stjerne": false,
+  "likte_ikke": false,
   "tid": "ca. 20 min",
   "personer": "2 voksne, 1 barn",
   "alternativ": "Samme",
@@ -52,6 +52,7 @@
  {
   "rett": "Hamburger med potetbåter",
   "stjerne": false,
+  "likte_ikke": false,
   "tid": "ca. 45 min",
   "personer": "2 voksne, 1 barn",
   "alternativ": "Samme",
@@ -77,6 +78,7 @@
  {
   "rett": "Kyllinggryte med ris",
   "stjerne": false,
+  "likte_ikke": false,
   "tid": "ca. 35 min",
   "personer": "2 voksne, 1 barn",
   "alternativ": "Biffgryte med ris",
@@ -101,6 +103,7 @@
  {
   "rett": "Kyllingwraps",
   "stjerne": false,
+  "likte_ikke": false,
   "tid": "ca. 25 min",
   "personer": "2 voksne, 1 barn",
   "alternativ": "Wraps med biffstrimler",
@@ -125,6 +128,7 @@
  {
   "rett": "Lasagne",
   "stjerne": false,
+  "likte_ikke": false,
   "tid": "ca. 1 time",
   "personer": "2 voksne, 2 barn",
   "alternativ": "Samme",
@@ -151,12 +155,13 @@
  {
   "rett": "Ovnsbakt laks med ris og brokkoli",
   "stjerne": false,
+  "likte_ikke": false,
   "tid": "ca. 30 min",
   "personer": "2 voksne, 2 barn",
   "alternativ": "Svinekotelett med samme tilbehør",
   "ingredienser": [
    "Ca. 450 g laksefilet",
-   "1–2 svinekoteletter",
+   "2 svinekoteletter (den ene spares til søndag)",
    "4 dl ris",
    "2 brokkoli",
    "1 beger rømme og ½ sitron",
@@ -164,7 +169,7 @@
   ],
   "steg": [
    "Sett ovnen på 200 °C. Kok ris etter anvisning på pakken.",
-   "Stek koteletten i egen panne til den er gjennomstekt. Dekk til og sett unna.",
+   "Stek begge koteletter i egen panne til de er gjennomstekt. Dekk til og sett unna den ene. Avkjøl den andre raskt og sett den i kjøleskapet til søndag.",
    "Kok brokkolien. Sett av en porsjon til den allergiske voksne.",
    "Legg laksen i en form med olje, salt og pepper. Stek i ca. 15–20 minutter.",
    "Rør sammen rømme, sitron og salt til saus, og sett av en egen skål til den allergiske voksne."
@@ -177,6 +182,7 @@
  {
   "rett": "Ovnsbakt pølsegryte",
   "stjerne": false,
+  "likte_ikke": false,
   "tid": "ca. 45 min",
   "personer": "2 voksne, 1 barn",
   "alternativ": "Samme",
@@ -200,6 +206,7 @@
  {
   "rett": "Ovnsbakt torsk med potetmos og erter",
   "stjerne": false,
+  "likte_ikke": false,
   "tid": "ca. 35 min",
   "personer": "2 voksne, 1 barn",
   "alternativ": "Svinekotelett med samme tilbehør",
@@ -225,21 +232,22 @@
  {
   "rett": "Ovnsbakte kyllinglår med potetbåter og gulrot",
   "stjerne": false,
+  "likte_ikke": false,
   "tid": "ca. 50 min",
-  "personer": "2 voksne, 2 barn",
-  "alternativ": "Ovnsbakt svinefilet med samme tilbehør",
+  "personer": "2 voksne, 1 barn",
+  "alternativ": "Svinekotelett (rester fra torsdag) med samme tilbehør",
   "ingredienser": [
-   "6 kyllinglår",
-   "Ca. 300 g svinefilet",
-   "Ca. 1 kg poteter",
-   "4 gulrøtter",
+   "4 kyllinglår",
+   "1 svinekotelett fra torsdag (rester)",
+   "Ca. 750 g poteter",
+   "3 gulrøtter",
    "Olje, salt, pepper og paprikakrydder"
   ],
   "steg": [
    "Sett ovnen på 200 °C. Skjær poteter og gulrot i båter og vend dem i olje og salt.",
-   "Lag den allergiske voksnes porsjon først: legg svinefileten på egen langpanne eller i egen form med litt grønnsaker. Stek i ca. 20–25 minutter til den er gjennomstekt. Dekk til og sett unna.",
-   "Krydre kyllinglårene med paprikakrydder, salt og pepper. Legg dem i en annen form med resten av grønnsakene.",
-   "Stek kyllingen i ca. 40 minutter, til den er helt gjennomstekt."
+   "Legg en porsjon grønnsaker i en egen form til den allergiske voksne (ikke i samme form som kyllingen). Resten legges i en annen form.",
+   "Krydre kyllinglårene med paprikakrydder, salt og pepper og legg dem på grønnsakene i den andre formen.",
+   "Stek kyllingen i ca. 40 minutter, til den er helt gjennomstekt. Legg koteletten fra torsdag oppå grønnsakene i den egne formen de siste 10–15 minuttene, til den er gjennomvarm."
   ],
   "brukt": [
    "2026-12-16"
@@ -248,12 +256,13 @@
  {
   "rett": "Pasta med kjøttsaus",
   "stjerne": false,
+  "likte_ikke": false,
   "tid": "ca. 25 min",
-  "personer": "2 voksne, 1 barn",
+  "personer": "2 voksne, 2 barn",
   "alternativ": "Samme",
   "ingredienser": [
-   "300 g tørr pasta uten egg",
-   "400 g kjøttdeig",
+   "400 g tørr pasta uten egg",
+   "500 g kjøttdeig",
    "1 løk og 2 gulrøtter",
    "1 boks hakkede tomater",
    "2 ss tomatpuré, 1 fedd hvitløk",
@@ -268,12 +277,14 @@
    "Server med revet ost."
   ],
   "brukt": [
-   "2026-12-07"
+   "2026-12-07",
+   "2026-12-16"
   ]
  },
  {
   "rett": "Pizza med skinke og ost",
   "stjerne": false,
+  "likte_ikke": false,
   "tid": "ca. 20 min",
   "personer": "2 voksne, 2 barn",
   "alternativ": "Samme",
@@ -297,6 +308,7 @@
  {
   "rett": "Pølser i lompe",
   "stjerne": false,
+  "likte_ikke": false,
   "tid": "ca. 15 min",
   "personer": "2 voksne, 1 barn",
   "alternativ": "Samme",
@@ -318,6 +330,7 @@
  {
   "rett": "Risgrøt",
   "stjerne": false,
+  "likte_ikke": false,
   "tid": "ca. 10 min",
   "personer": "2 voksne, 2 barn",
   "alternativ": "Samme",
@@ -338,6 +351,7 @@
  {
   "rett": "Svinefilet med rotgrønnsaker og rømmesaus",
   "stjerne": false,
+  "likte_ikke": false,
   "tid": "ca. 50 min",
   "personer": "2 voksne, 1 barn",
   "alternativ": "Samme",
@@ -361,6 +375,7 @@
  {
   "rett": "Taco med fiskepinner og kidneybønner",
   "stjerne": false,
+  "likte_ikke": false,
   "tid": "ca. 25 min",
   "personer": "2 voksne, 2 barn",
   "alternativ": "Taco med kun kidneybønner",
@@ -386,6 +401,7 @@
  {
   "rett": "Tomatsuppe med kjøttboller og brød",
   "stjerne": false,
+  "likte_ikke": false,
   "tid": "ca. 25 min",
   "personer": "2 voksne, 1 barn",
   "alternativ": "Samme",

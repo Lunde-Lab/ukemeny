@@ -4,25 +4,24 @@
   {
    "dag": "Onsdag 16.12",
    "personer": "2 voksne, 2 barn",
-   "rett": "Chili con carne med ris",
+   "rett": "Pasta med kjøttsaus",
    "alternativ": "Samme",
-   "tid": "ca. 35 min",
+   "tid": "ca. 25 min",
    "ingredienser": [
+    "400 g tørr pasta uten egg",
     "500 g kjøttdeig",
-    "1 løk, 2 gulrøtter og 1 paprika",
+    "1 løk og 2 gulrøtter",
     "1 boks hakkede tomater",
-    "1 boks kidneybønner",
-    "1 ss tomatpuré",
-    "1 ts paprikapulver og ½ ts spisskummen",
-    "4 dl ris",
-    "Rømme til servering",
-    "Olje, salt og pepper"
+    "2 ss tomatpuré, 1 fedd hvitløk",
+    "Olje, salt og pepper",
+    "Revet ost til servering"
    ],
    "steg": [
-    "Finhakk eller riv løk, gulrot og paprika. Kok risen etter anvisning på pakken.",
-    "Brun kjøttdeigen i olje med grønnsakene.",
-    "Tilsett tomater, skyllede bønner, tomatpuré og krydder. Småkok i ca. 20 minutter.",
-    "Smak til med salt og pepper. Server med ris og rømme."
+    "Finhakk løk og gulrot (eller riv gulrot).",
+    "Brun kjøttdeigen i olje med løk og gulrot.",
+    "Tilsett tomater, tomatpuré og hvitløk. La småkoke i ca. 15 minutter og smak til.",
+    "Kok pasta etter anvisning på pakken.",
+    "Server med revet ost."
    ]
   },
   {
@@ -33,7 +32,7 @@
    "tid": "ca. 30 min",
    "ingredienser": [
     "Ca. 450 g laksefilet",
-    "1–2 svinekoteletter",
+    "2 svinekoteletter (den ene spares til søndag)",
     "4 dl ris",
     "2 brokkoli",
     "1 beger rømme og ½ sitron",
@@ -41,7 +40,7 @@
    ],
    "steg": [
     "Sett ovnen på 200 °C. Kok ris etter anvisning på pakken.",
-    "Stek koteletten i egen panne til den er gjennomstekt. Dekk til og sett unna.",
+    "Stek begge koteletter i egen panne til de er gjennomstekt. Dekk til og sett unna den ene. Avkjøl den andre raskt og sett den i kjøleskapet til søndag.",
     "Kok brokkolien. Sett av en porsjon til den allergiske voksne.",
     "Legg laksen i en form med olje, salt og pepper. Stek i ca. 15–20 minutter.",
     "Rør sammen rømme, sitron og salt til saus, og sett av en egen skål til den allergiske voksne."
@@ -91,22 +90,22 @@
   },
   {
    "dag": "Søndag 20.12",
-   "personer": "2 voksne, 2 barn",
+   "personer": "2 voksne, 1 barn",
    "rett": "Ovnsbakte kyllinglår med potetbåter og gulrot",
-   "alternativ": "Ovnsbakt svinefilet med samme tilbehør",
+   "alternativ": "Svinekotelett (rester fra torsdag) med samme tilbehør",
    "tid": "ca. 50 min",
    "ingredienser": [
-    "6 kyllinglår",
-    "Ca. 300 g svinefilet",
-    "Ca. 1 kg poteter",
-    "4 gulrøtter",
+    "4 kyllinglår",
+    "1 svinekotelett fra torsdag (rester)",
+    "Ca. 750 g poteter",
+    "3 gulrøtter",
     "Olje, salt, pepper og paprikakrydder"
    ],
    "steg": [
     "Sett ovnen på 200 °C. Skjær poteter og gulrot i båter og vend dem i olje og salt.",
-    "Lag den allergiske voksnes porsjon først: legg svinefileten på egen langpanne eller i egen form med litt grønnsaker. Stek i ca. 20–25 minutter til den er gjennomstekt. Dekk til og sett unna.",
-    "Krydre kyllinglårene med paprikakrydder, salt og pepper. Legg dem i en annen form med resten av grønnsakene.",
-    "Stek kyllingen i ca. 40 minutter, til den er helt gjennomstekt."
+    "Legg en porsjon grønnsaker i en egen form til den allergiske voksne (ikke i samme form som kyllingen). Resten legges i en annen form.",
+    "Krydre kyllinglårene med paprikakrydder, salt og pepper og legg dem på grønnsakene i den andre formen.",
+    "Stek kyllingen i ca. 40 minutter, til den er helt gjennomstekt. Legg koteletten fra torsdag oppå grønnsakene i den egne formen de siste 10–15 minuttene, til den er gjennomvarm."
    ]
   }
  ],
@@ -122,7 +121,7 @@
    ],
    [
     "Svinekoteletter",
-    "1–2 stk"
+    "2 stk"
    ],
    [
     "Skinke uten fjørkre",
@@ -130,11 +129,7 @@
    ],
    [
     "Kyllinglår",
-    "6 stk"
-   ],
-   [
-    "Svinefilet",
-    "ca. 300 g"
+    "4 stk"
    ]
   ],
   "Frukt og grønt": [
@@ -148,7 +143,7 @@
    ],
    [
     "Paprika",
-    "1 stk (+ valgfritt til pizza)"
+    "1 stk (valgfritt, til pizza)"
    ],
    [
     "Brokkoli",
@@ -156,21 +151,25 @@
    ],
    [
     "Poteter",
-    "ca. 1 kg"
+    "ca. 750 g"
    ],
    [
     "Sitron",
+    "1 stk"
+   ],
+   [
+    "Hvitløk",
     "1 stk"
    ]
   ],
   "Meieri": [
    [
     "Rømme",
-    "2 beger"
+    "1 beger"
    ],
    [
     "Revet ost",
-    "ca. 400 g"
+    "ca. 450 g"
    ],
    [
     "Melk",
@@ -194,7 +193,11 @@
   "Tørrvarer og hermetikk": [
    [
     "Ris",
-    "8 dl"
+    "4 dl"
+   ],
+   [
+    "Pasta uten egg",
+    "400 g"
    ],
    [
     "Lasagneplater uten egg",
@@ -203,10 +206,6 @@
    [
     "Hakkede tomater",
     "2 bokser"
-   ],
-   [
-    "Kidneybønner",
-    "1 boks"
    ],
    [
     "Tomatpuré",
@@ -218,10 +217,6 @@
    ],
    [
     "Paprikapulver",
-    "1 glass"
-   ],
-   [
-    "Spisskummen",
     "1 glass"
    ],
    [

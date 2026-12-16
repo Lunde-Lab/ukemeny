@@ -117,6 +117,7 @@ def synk_bibliotek(path, weeks):
             gammel[d["rett"]] = {
                 "rett": d["rett"],
                 "stjerne": old.get("stjerne", False),
+                "likte_ikke": old.get("likte_ikke", False),
                 "tid": d["tid"],
                 "personer": d.get("personer", w.get("personer", "")),
                 "alternativ": d.get("alternativ", "Samme"),
@@ -147,8 +148,9 @@ def head(title, p):
 
 def week_page(w, slug, p, alle, uker="", stjerner=()):
     D = w["dager"]; S = w["handleliste"]
-    pers = {d.get("personer", w.get("personer", "")) for d in D}
-    felles = pers.pop() if len(pers) == 1 else ""
+    alle_p = [d.get("personer", w.get("personer", "")) for d in D]
+    felles = max(set(alle_p), key=alle_p.count)  # vanligste antall personer, vises i toppen
+    avvik = lambda d: d.get("personer", w.get("personer", "")) != felles
     dato = w["tittel"].removeprefix("Ukemeny ").strip()
     alt = lambda d: d.get("alternativ", "Samme") != "Samme"
     star = lambda d: STAR if d["rett"] in stjerner else ""
@@ -157,7 +159,7 @@ def week_page(w, slug, p, alle, uker="", stjerner=()):
         f'<a class="day c{i % 7}" href="#d{i}"><span class="x"><span class="dag">{e(d["dag"])}</span>'
         f'<span class="rett">{e(d["rett"])}{star(d)}</span>'
         + (f'<span class="alt">Alternativ: {e(d["alternativ"])}</span>' if alt(d) else "")
-        + ("" if felles else f'<span class="alt">{e(d.get("personer", ""))}</span>')
+        + (f'<span class="alt">{e(d["personer"])}</span>' if avvik(d) else "")
         + f'</span><span class="tid">{e(d["tid"])}</span><span class="se">Se oppskrift →</span></a>'
         for i, d in enumerate(D))
 
@@ -171,7 +173,7 @@ def week_page(w, slug, p, alle, uker="", stjerner=()):
     rec = "".join(
         f"<article class='card c{i % 7}' id='d{i}'><span class='tag'>{e(d['dag'])}</span>"
         f"<h3>{e(d['rett'])}{star(d)}</h3>"
-        f"<p class='meta'>{e(d['tid'])}" + ("" if felles else f" · {e(d.get('personer', ''))}") + "</p>"
+        f"<p class='meta'>{e(d['tid'])}" + (f" · {e(d['personer'])}" if avvik(d) else "") + "</p>"
         + (f"<p class='meta'>Alternativ: {e(d['alternativ'])}</p>" if alt(d) else "")
         + "<h4>Ingredienser</h4><ul>" + "".join(f"<li>{e(x)}</li>" for x in d["ingredienser"])
         + "</ul><h4>Fremgangsmåte</h4><ol>" + "".join(f"<li>{e(x)}</li>" for x in d["steg"])
