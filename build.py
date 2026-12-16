@@ -65,12 +65,17 @@ article h3{margin:10px 0 2px;font-size:22px;font-weight:900;line-height:1.2}
 h4{margin:16px 0 6px;font-size:15px;font-weight:800}
 ul,ol{margin:0;padding-left:22px}li{margin-bottom:6px}
 .opp{display:inline-block;margin-top:12px;font-size:14px;font-weight:800;color:var(--m);text-decoration:none}
+.up{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:52px;height:52px;border-radius:50%;border:0;padding:0;background:var(--t);color:var(--bg);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.3);cursor:pointer;visibility:hidden;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s}
+.up.vis{visibility:visible;opacity:1;transform:none}
 .uker{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 .uker a{display:block;font-weight:800;text-decoration:none;padding:16px 20px}
 """.replace("%MORK%", mork).replace("%LYS%", lys)
 
 CHEVRON = ('<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
            'stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>')
+
+UP = ('<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+      'stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>')
 
 MANIFEST = {
     "name": "Ukemeny", "short_name": "Ukemeny", "lang": "no",
@@ -144,6 +149,8 @@ def week_page(w, slug, p, alle, uker=""):
           f"var K='meny-{slug}';var s={{}};try{{s=JSON.parse(localStorage.getItem(K))||{{}}}}catch(e){{}}"
           "document.querySelectorAll('input').forEach(function(b){b.checked=!!s[b.id];b.onchange=function(){s[b.id]=b.checked;"
           "try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}}});"
+          "var u=document.getElementById('up');function v(){u.classList.toggle('vis',scrollY>500)}"
+          "addEventListener('scroll',v,{passive:true});v();u.onclick=function(){scrollTo({top:0,behavior:'smooth'})};"
           f"if('serviceWorker' in navigator)navigator.serviceWorker.register('{p}sw.js');")
 
     n_cls = " n7" if len(D) > 5 else ""
@@ -154,7 +161,7 @@ def week_page(w, slug, p, alle, uker=""):
             f'<div class="days{n_cls}" style="--n:{len(D)}">{tiles}</div>'
             f'<details class="card" id="handle"><summary>Handleliste {CHEVRON}</summary><div class="shop">{shop}</div></details>'
             f'<h2>Oppskrifter</h2><div class="rec">{rec}</div>{uker}'
-            f'</main><script>{js}</script></body></html>')
+            f'</main><button class="up" id="up" type="button" aria-label="Til toppen">{UP}</button><script>{js}</script></body></html>')
 
 
 def main():
