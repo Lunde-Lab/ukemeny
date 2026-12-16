@@ -53,8 +53,8 @@ summary::-webkit-details-marker{display:none}
 summary svg{transition:transform .2s}details[open] summary svg{transform:rotate(180deg)}
 .shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px 28px;padding:0 20px 20px}
 .shop h3{margin:10px 0 2px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--m)}
-label{display:flex;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--l);font-weight:600;font-size:15px;cursor:pointer}
-label span{flex:1}q{quotes:none;color:var(--m);font-size:14px;text-align:right}
+.vare{display:flex;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--l);font-weight:600;font-size:15px;cursor:pointer}
+.vare span{flex:1}q{quotes:none;color:var(--m);font-size:14px;text-align:right}
 input{width:20px;height:20px;margin:0;accent-color:var(--t)}input:checked+span{text-decoration:line-through;color:var(--m)}
 h2{margin:36px 0 14px;font-size:24px;font-weight:900}
 .rec{display:grid;gap:14px}
@@ -73,7 +73,6 @@ ul,ol{margin:0;padding-left:22px}li{margin-bottom:6px}
 .exp button,.exp .btn{display:inline-flex;align-items:center;text-decoration:none;min-height:44px;border:0;border-radius:999px;padding:0 20px;background:var(--t);color:var(--bg);font-family:inherit;font-weight:800;font-size:15px;cursor:pointer}
 .exp .sek{background:transparent;color:var(--t);box-shadow:inset 0 0 0 2px var(--l)}
 .exp small{flex-basis:100%;color:var(--m);font-size:13px;font-weight:600}
-#kmsg{color:var(--m);font-size:14px;font-weight:700}
 .uker{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 .uker a{display:block;font-weight:800;text-decoration:none;padding:16px 20px}
 """.replace("%MORK%", mork).replace("%LYS%", lys)
@@ -171,7 +170,7 @@ def week_page(w, slug, p, alle, uker="", stjerner=()):
     for k, v in S.items():
         shop += f"<div><h3>{e(k)}</h3>"
         for a, q in v:
-            shop += f"<label><input type='checkbox' id='c{n}'><span>{e(a)}</span><q>{e(q)}</q></label>"; n += 1
+            shop += f"<div class='vare'><span>{e(a)}</span><q>{e(q)}</q></div>"; n += 1
         shop += "</div>"
 
     rec = "".join(
@@ -186,21 +185,6 @@ def week_page(w, slug, p, alle, uker="", stjerner=()):
 
     js = ("function o(){if(location.hash==='#handle')document.getElementById('handle').open=true}"
           "addEventListener('hashchange',o);o();"
-          f"var K='meny-{slug}';var s={{}};try{{s=JSON.parse(localStorage.getItem(K))||{{}}}}catch(e){{}}"
-          "document.querySelectorAll('input').forEach(function(b){b.checked=!!s[b.id];b.onchange=function(){s[b.id]=b.checked;"
-          "try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}}});"
-          "var kb=document.getElementById('kopier'),sb=document.getElementById('send'),km=document.getElementById('kmsg');"
-          "function items(){var L=[];document.querySelectorAll('.shop label').forEach(function(l){if(l.querySelector('input').checked)return;"
-          "var n=l.querySelector('span').textContent,q=l.querySelector('q').textContent;L.push(q?n+' – '+q:n)});return L}"
-          "sb.onclick=function(){var L=items();if(!L.length){km.textContent='Alt er krysset av';return}"
-          "km.textContent='Sender '+L.length+' varer …';"
-          "location.href='shortcuts://run-shortcut?name='+encodeURIComponent('Handleliste til Påminnelser')+'&input=text&text='+encodeURIComponent(L.join('\\n'))+'&x-success='+encodeURIComponent(location.href.split('#')[0])};"
-          "kb.onclick=function(){var L=items(),t=L.join('\\n');"
-          "function ok(){km.textContent=L.length+' varer kopiert'}"
-          "function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();"
-          "try{document.execCommand('copy');ok()}catch(e){km.textContent='Kunne ikke kopiere'}a.remove()}"
-          "if(!L.length){km.textContent='Alt er krysset av';return}"
-          'if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb()};'
           "var u=document.getElementById('up');function v(){u.classList.toggle('vis',scrollY>500)}"
           "addEventListener('scroll',v,{passive:true});v();u.onclick=function(){scrollTo({top:0,behavior:'smooth'})};"
           f"if('serviceWorker' in navigator)navigator.serviceWorker.register('{p}sw.js');")
@@ -211,7 +195,7 @@ def week_page(w, slug, p, alle, uker="", stjerner=()):
             f'<div><h1>Ukas middager</h1><p class="sub"><span>{e(dato)}</span>' + (f" · <span>{e(felles)}</span>" if felles else "") + '</p></div>'
             f'<a href="{alle}">Alle uker →</a></header>'
             f'<div class="days{n_cls}" style="--n:{len(D)}">{tiles}</div>'
-            f'<details class="card" id="handle"><summary>Handleliste {CHEVRON}</summary><div class="exp"><button type="button" id="send">Send til Påminnelser</button><button type="button" id="kopier" class="sek">Kopier</button><a class="btn sek" href="https://api.getbring.com/rest/bringrecipes/deeplink?url={BASE}{slug}/handleliste/&amp;source=web&amp;baseQuantity=1&amp;requestedQuantity=1">Send til Bring! (test)</a><span id="kmsg" role="status"></span><small>Hver vare som ikke er krysset av blir en egen påminnelse (krever Snarveien «Handleliste til Påminnelser»).</small></div><div class="shop">{shop}</div></details>'
+            f'<details class="card" id="handle"><summary>Handleliste {CHEVRON}</summary><div class="exp"><a class="btn" href="https://api.getbring.com/rest/bringrecipes/deeplink?url={BASE}{slug}/handleliste/&amp;source=web&amp;baseQuantity=1&amp;requestedQuantity=1">Send til Bring!</a></div><div class="shop">{shop}</div></details>'
             f'<h2>Oppskrifter</h2><div class="rec">{rec}</div>{uker}'
             f'</main><button class="up" id="up" type="button" aria-label="Til toppen">{UP}</button><script>{js}</script></body></html>')
 
