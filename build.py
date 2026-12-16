@@ -67,6 +67,7 @@ ul,ol{margin:0;padding-left:22px}li{margin-bottom:6px}
 .opp{display:inline-block;margin-top:12px;font-size:14px;font-weight:800;color:var(--m);text-decoration:none}
 .up{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:52px;height:52px;border-radius:50%;border:0;padding:0;background:var(--t);color:var(--bg);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.3);cursor:pointer;visibility:hidden;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s}
 .up.vis{visibility:visible;opacity:1;transform:none}
+.st{width:.85em;height:.85em;margin-left:.3em;fill:var(--i);vertical-align:-.05em}
 .uker{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 .uker a{display:block;font-weight:800;text-decoration:none;padding:16px 20px}
 """.replace("%MORK%", mork).replace("%LYS%", lys)
@@ -76,6 +77,9 @@ CHEVRON = ('<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="
 
 UP = ('<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
       'stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>')
+
+STAR = ('<svg class="st" viewBox="0 0 24 24" role="img" aria-label="Barna likte denne"><title>Barna likte denne</title>'
+        '<path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg>')
 
 MANIFEST = {
     "name": "Ukemeny", "short_name": "Ukemeny", "lang": "no",
@@ -97,6 +101,30 @@ e.respondWith(fetch(e.request).then(r=>{if(r.ok){const c=r.clone();caches.open('
 """
 
 
+def synk_bibliotek(path, weeks):
+    """Samler alle retter fra uker/*.json i oppskrifter.json. Beholder stjerne. Returnerer stjernemerkede retter."""
+    gammel = {}
+    if os.path.exists(path):
+        gammel = {r["rett"]: r for r in json.load(open(path, encoding="utf-8"))}
+    for slug, w in sorted(weeks, key=lambda x: x[0]):  # eldst først, så nyeste versjon vinner
+        for d in w["dager"]:
+            old = gammel.get(d["rett"], {})
+            gammel[d["rett"]] = {
+                "rett": d["rett"],
+                "stjerne": old.get("stjerne", False),
+                "tid": d["tid"],
+                "personer": d.get("personer", w.get("personer", "")),
+                "alternativ": d.get("alternativ", "Samme"),
+                "ingredienser": d["ingredienser"],
+                "steg": d["steg"],
+                "brukt": sorted(set(old.get("brukt", [])) | {slug}),
+            }
+    liste = sorted(gammel.values(), key=lambda r: r["rett"].lower())
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(liste, f, ensure_ascii=False, indent=1); f.write("\n")
+    return {r["rett"] for r in liste if r["stjerne"]}
+
+
 def head(title, p):
     return ('<!DOCTYPE html><html lang="no"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
@@ -112,16 +140,17 @@ def head(title, p):
             f'<style>{CSS}</style></head><body><main>')
 
 
-def week_page(w, slug, p, alle, uker=""):
+def week_page(w, slug, p, alle, uker="", stjerner=()):
     D = w["dager"]; S = w["handleliste"]
     pers = {d.get("personer", w.get("personer", "")) for d in D}
     felles = pers.pop() if len(pers) == 1 else ""
     dato = w["tittel"].removeprefix("Ukemeny ").strip()
     alt = lambda d: d.get("alternativ", "Samme") != "Samme"
+    star = lambda d: STAR if d["rett"] in stjerner else ""
 
     tiles = "".join(
         f'<a class="day c{i % 7}" href="#d{i}"><span class="x"><span class="dag">{e(d["dag"])}</span>'
-        f'<span class="rett">{e(d["rett"])}</span>'
+        f'<span class="rett">{e(d["rett"])}{star(d)}</span>'
         + (f'<span class="alt">Alternativ: {e(d["alternativ"])}</span>' if alt(d) else "")
         + ("" if felles else f'<span class="alt">{e(d.get("personer", ""))}</span>')
         + f'</span><span class="tid">{e(d["tid"])}</span><span class="se">Se oppskrift →</span></a>'
@@ -136,7 +165,7 @@ def week_page(w, slug, p, alle, uker=""):
 
     rec = "".join(
         f"<article class='card c{i % 7}' id='d{i}'><span class='tag'>{e(d['dag'])}</span>"
-        f"<h3>{e(d['rett'])}</h3>"
+        f"<h3>{e(d['rett'])}{star(d)}</h3>"
         f"<p class='meta'>{e(d['tid'])}" + ("" if felles else f" · {e(d.get('personer', ''))}") + "</p>"
         + (f"<p class='meta'>Alternativ: {e(d['alternativ'])}</p>" if alt(d) else "")
         + "<h4>Ingredienser</h4><ul>" + "".join(f"<li>{e(x)}</li>" for x in d["ingredienser"])
@@ -174,6 +203,7 @@ def main():
     files = sorted(glob.glob(os.path.join(root, "uker", "*.json")), reverse=True)
     weeks = [(os.path.splitext(os.path.basename(f))[0], json.load(open(f, encoding="utf-8"))) for f in files]
 
+    stjerner = synk_bibliotek(os.path.join(root, "oppskrifter.json"), weeks)
     links = "".join(f'<a class="card" href="{s}/">{e(w["tittel"].removeprefix("Ukemeny ").strip())}</a>'
                     for s, w in weeks)
     uker = f'<h2 id="uker">Alle uker</h2><div class="uker">{links}</div>'
@@ -181,15 +211,15 @@ def main():
     for slug, w in weeks:
         os.makedirs(os.path.join(out, slug), exist_ok=True)
         open(os.path.join(out, slug, "index.html"), "w", encoding="utf-8").write(
-            week_page(w, slug, "../", "../#uker"))
+            week_page(w, slug, "../", "../#uker", "", stjerner))
     # Forsiden (og hjemskjerm-appen) viser nyeste uke, med alle uker nederst.
     slug, w = weeks[0]
-    open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(week_page(w, slug, "", "#uker", uker))
+    open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(week_page(w, slug, "", "#uker", uker, stjerner))
     open(os.path.join(out, "manifest.webmanifest"), "w", encoding="utf-8").write(
         json.dumps(MANIFEST, ensure_ascii=False, indent=1))
     open(os.path.join(out, "sw.js"), "w", encoding="utf-8").write(SW)
     open(os.path.join(out, ".nojekyll"), "w").close()
-    print(f"Bygget {len(weeks)} uker")
+    print(f"Bygget {len(weeks)} uker, {len(stjerner)} med stjerne")
 
 
 if __name__ == "__main__":

@@ -2,8 +2,13 @@
 
 Middagsplaner som statiske sider på GitHub Pages. Data ligger i `uker/*.json`, `build.py` genererer `docs/`. Logo og hjemskjerm-ikoner ligger i `assets/` og kopieres til `docs/`. Forsiden viser alltid nyeste uke.
 
+## Oppskriftsbibliotek
+- `oppskrifter.json` samler alle retter fra `uker/*.json` (oppskrift, tid, alternativ, hvilke uker den er brukt, og `stjerne`). `build.py` legger nye retter inn automatisk og beholder stjernene, så filen trenger sjelden redigeres for hånd.
+- **Stjerne:** når brukeren sier at barna likte en rett, sett `"stjerne": true` for den i `oppskrifter.json`, kjør `python3 build.py`, commit og push. Stjernen vises på siden. Fjern den med `false` hvis brukeren angrer.
+
 ## Lage ny uke
 1. Spør bare om det som mangler: hvilke dager og hvor mange voksne/barn per dag.
+   Se først i `oppskrifter.json`: foreslå gjerne stjernemerkede retter og retter som ikke er brukt på en stund (se `brukt`), og gjenbruk oppskriften i stedet for å lage ny. Skaler mengdene til antall personer (se `personer`), og sjekk at alternativet for allergisk voksen fortsatt passer. Lag nye retter bare når biblioteket ikke har noe passende.
 2. Foreslå planen som en kort tabell i svaret først (dag, middag, alternativ for allergisk voksen). Lag **ikke** filer før brukeren har godkjent.
 3. Når planen er godkjent: lag `uker/ÅÅÅÅ-MM-DD.json` (dato for første dag), samme format som de eksisterende filene.
 4. Kjør `python3 build.py`, sjekk at `docs/` ser riktig ut, commit og push til `main`. GitHub Pages publiserer fra `main` / `docs`.
