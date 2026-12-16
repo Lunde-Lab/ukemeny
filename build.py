@@ -18,9 +18,9 @@ lys = "".join(f".c{i}{{--b:{b};--i:{t}}}" for i, (b, t, _, _) in enumerate(FARGE
 mork = "".join(f".c{i}{{--b:{b};--i:{t}}}" for i, (_, _, b, t) in enumerate(FARGER))
 
 CSS = """
-:root{--bg:#FBFAF7;--c:#fff;--t:#1B1F2A;--m:#4B5263;--l:#E6E7EB;--p:#fff}
-@media(prefers-color-scheme:dark){:root{--bg:#12141A;--c:#1B1F2A;--t:#EEF0F4;--m:#A3A9B8;--l:#2C313D;--p:#12141A}%MORK%}
+:root{--bg:#FBFAF7;--c:#fff;--t:#1B1F2A;--m:#4B5263;--l:#E6E7EB;--p:#fff;color-scheme:light dark}
 %LYS%
+@media(prefers-color-scheme:dark){:root{--bg:#12141A;--c:#1B1F2A;--t:#EEF0F4;--m:#A3A9B8;--l:#2C313D;--p:#12141A}%MORK%}
 *{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--t);font:500 16px/1.5 ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif}
 a{color:inherit}
