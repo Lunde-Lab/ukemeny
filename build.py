@@ -69,7 +69,7 @@ ul,ol{margin:0;padding-left:22px}li{margin-bottom:6px}
 .up.vis{visibility:visible;opacity:1;transform:none}
 .st{width:.85em;height:.85em;margin-left:.3em;fill:var(--i);vertical-align:-.05em}
 .exp{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;padding:0 20px 10px}
-.exp button{min-height:44px;border:0;border-radius:999px;padding:0 20px;background:var(--t);color:var(--bg);font-family:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.exp button,.exp .btn{display:inline-flex;align-items:center;text-decoration:none;min-height:44px;border:0;border-radius:999px;padding:0 20px;background:var(--t);color:var(--bg);font-family:inherit;font-weight:800;font-size:15px;cursor:pointer}
 .exp .sek{background:transparent;color:var(--t);box-shadow:inset 0 0 0 2px var(--l)}
 .exp small{flex-basis:100%;color:var(--m);font-size:13px;font-weight:600}
 #kmsg{color:var(--m);font-size:14px;font-weight:700}
@@ -210,9 +210,25 @@ def week_page(w, slug, p, alle, uker="", stjerner=()):
             f'<div><h1>Ukas middager</h1><p class="sub"><span>{e(dato)}</span>' + (f" · <span>{e(felles)}</span>" if felles else "") + '</p></div>'
             f'<a href="{alle}">Alle uker →</a></header>'
             f'<div class="days{n_cls}" style="--n:{len(D)}">{tiles}</div>'
-            f'<details class="card" id="handle"><summary>Handleliste {CHEVRON}</summary><div class="exp"><button type="button" id="send">Send til Påminnelser</button><button type="button" id="kopier" class="sek">Kopier</button><span id="kmsg" role="status"></span><small>Hver vare som ikke er krysset av blir en egen påminnelse (krever Snarveien «Handleliste til Påminnelser»).</small></div><div class="shop">{shop}</div></details>'
+            f'<details class="card" id="handle"><summary>Handleliste {CHEVRON}</summary><div class="exp"><button type="button" id="send">Send til Påminnelser</button><button type="button" id="kopier" class="sek">Kopier</button><a class="btn sek" href="https://api.getbring.com/rest/bringrecipes/deeplink?url={BASE}{slug}/handleliste/&amp;source=web&amp;baseQuantity=1&amp;requestedQuantity=1">Send til Bring! (test)</a><span id="kmsg" role="status"></span><small>Hver vare som ikke er krysset av blir en egen påminnelse (krever Snarveien «Handleliste til Påminnelser»).</small></div><div class="shop">{shop}</div></details>'
             f'<h2>Oppskrifter</h2><div class="rec">{rec}</div>{uker}'
             f'</main><button class="up" id="up" type="button" aria-label="Til toppen">{UP}</button><script>{js}</script></body></html>')
+
+
+BASE = "https://lunde-lab.github.io/ukemeny/"
+
+
+def bring_page(w, slug):
+    """Én skjult side per uke med handlelisten som schema.org-oppskrift, for import i Bring!."""
+    ing = [f"{v} {m}".strip() for k in w["handleliste"].values() for v, m in k]
+    ld = json.dumps({"@context": "https://schema.org", "@type": "Recipe",
+        "name": "Handleliste " + w["tittel"].removeprefix("Ukemeny ").strip(),
+        "image": BASE + "icon-512.png", "recipeYield": "1",
+        "recipeIngredient": ing, "recipeInstructions": [{"@type": "HowToStep", "text": "Handle."}]},
+        ensure_ascii=False)
+    return (f'<!DOCTYPE html><html lang="nb"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+            f'<title>Handleliste</title><script type="application/ld+json">{ld}</script></head>'
+            f'<body><h1>Handleliste</h1><ul>{"".join(f"<li>{e(i)}</li>" for i in ing)}</ul></body></html>')
 
 
 def main():
@@ -234,6 +250,8 @@ def main():
         os.makedirs(os.path.join(out, slug), exist_ok=True)
         open(os.path.join(out, slug, "index.html"), "w", encoding="utf-8").write(
             week_page(w, slug, "../", "../#uker", "", stjerner))
+        os.makedirs(os.path.join(out, slug, "handleliste"), exist_ok=True)
+        open(os.path.join(out, slug, "handleliste", "index.html"), "w", encoding="utf-8").write(bring_page(w, slug))
     # Forsiden (og hjemskjerm-appen) viser nyeste uke, med alle uker nederst.
     slug, w = weeks[0]
     open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(week_page(w, slug, "", "#uker", uker, stjerner))
