@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Bygger docs/ fra uker/*.json og assets/. Kjør: python3 build.py"""
+import re
 import json, glob, os, html, shutil
 
 e = html.escape
@@ -218,9 +219,21 @@ def week_page(w, slug, p, alle, uker="", stjerner=()):
 BASE = "https://lunde-lab.github.io/ukemeny/"
 
 
+def bring_vare(v, m):
+    """Bring! leser teksten i parentes som beskrivelse, så varenavnet blir rent og kan kategoriseres."""
+    ekstra = re.findall(r"\(([^)]*)\)", v)
+    navn = re.sub(r"\s*\([^)]*\)", "", v).strip()
+    m = re.sub(r"\s*\(([^)]*)\)", r", \1", m).strip(" ,")
+    if " uten " in navn:
+        navn, rest = navn.split(" uten ", 1)
+        ekstra.append("uten " + rest)
+    deler = [x for x in [m] + ekstra if x]
+    return f"{navn} ({', '.join(deler)})" if deler else navn
+
+
 def bring_page(w, slug):
     """Én skjult side per uke med handlelisten som schema.org-oppskrift, for import i Bring!."""
-    ing = [f"{v} {m}".strip() for k in w["handleliste"].values() for v, m in k]
+    ing = [bring_vare(v, m) for k in w["handleliste"].values() for v, m in k]
     ld = json.dumps({"@context": "https://schema.org", "@type": "Recipe",
         "name": "Handleliste " + w["tittel"].removeprefix("Ukemeny ").strip(),
         "image": BASE + "icon-512.png", "recipeYield": "1",
