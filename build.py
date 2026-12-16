@@ -108,12 +108,13 @@ e.respondWith(fetch(e.request).then(r=>{if(r.ok){const c=r.clone();caches.open('
 
 def synk_bibliotek(path, weeks):
     """Samler alle retter fra uker/*.json i oppskrifter.json. Beholder stjerne. Returnerer stjernemerkede retter."""
-    gammel = {}
+    gammel, brukt = {}, {}
     if os.path.exists(path):
         gammel = {r["rett"]: r for r in json.load(open(path, encoding="utf-8"))}
     for slug, w in sorted(weeks, key=lambda x: x[0]):  # eldst først, så nyeste versjon vinner
         for d in w["dager"]:
             old = gammel.get(d["rett"], {})
+            brukt.setdefault(d["rett"], set()).add(slug)
             gammel[d["rett"]] = {
                 "rett": d["rett"],
                 "stjerne": old.get("stjerne", False),
@@ -123,8 +124,10 @@ def synk_bibliotek(path, weeks):
                 "alternativ": d.get("alternativ", "Samme"),
                 "ingredienser": d["ingredienser"],
                 "steg": d["steg"],
-                "brukt": sorted(set(old.get("brukt", [])) | {slug}),
+                "brukt": [],
             }
+    for r in gammel.values():
+        r["brukt"] = sorted(brukt.get(r["rett"], ()))
     liste = sorted(gammel.values(), key=lambda r: r["rett"].lower())
     with open(path, "w", encoding="utf-8") as f:
         json.dump(liste, f, ensure_ascii=False, indent=1); f.write("\n")

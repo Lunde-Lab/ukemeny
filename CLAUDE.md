@@ -35,6 +35,7 @@ Basert på Helsedirektoratets kostråd og tallerkenmodellen. Gjelder uken som he
 
 ## Stil
 - Norsk, kort og direkte.
+- **Lørdag er kosedag:** god og trivelig mat som barna ser frem til, og det er greit å bruke litt mer tid (maks ca. 1 time). Det er naturlig ukens ene tunge rett (f.eks. pizza, lasagne, burger eller en god ovnsrett).
 - Lettvint og barnevennlig. Én kjapp dag (maks ca. 20 min) hvis brukeren ber om det.
 - Ikke gjenta samme rett ofte. Se på forrige ukers filer.
 - Siden skal ikke ha «Sjekk»-merker eller allergi-bokser. Handlelisten ligger i en nedtrekksmeny (det gjør `build.py` allerede).

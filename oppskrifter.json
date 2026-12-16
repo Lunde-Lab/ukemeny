@@ -47,7 +47,9 @@
    "Hell av potetene og mos dem med melk og smør. Smak til med salt og pepper.",
    "Server fiskekakene med potetmos og gulrot."
   ],
-  "brukt": []
+  "brukt": [
+   "2026-12-16"
+  ]
  },
  {
   "rett": "Fredagstaco",
@@ -172,9 +174,7 @@
    "Legg kjøttsaus, plater og hvit saus lagvis i en form. Avslutt med hvit saus og ost.",
    "Stek i ca. 35–40 minutter, til lasagnen er gyllen og gjennomvarm."
   ],
-  "brukt": [
-   "2026-12-16"
-  ]
+  "brukt": []
  },
  {
   "rett": "Ovnsbakt laks med ris og brokkoli",
@@ -282,11 +282,11 @@
   "stjerne": false,
   "likte_ikke": false,
   "tid": "ca. 25 min",
-  "personer": "2 voksne, 2 barn",
+  "personer": "2 voksne, 1 barn",
   "alternativ": "Samme",
   "ingredienser": [
-   "400 g tørr pasta uten egg",
-   "500 g kjøttdeig",
+   "300 g tørr pasta uten egg",
+   "400 g kjøttdeig",
    "1 løk og 2 gulrøtter",
    "1 boks hakkede tomater",
    "2 ss tomatpuré, 1 fedd hvitløk",
@@ -301,8 +301,7 @@
    "Server med revet ost."
   ],
   "brukt": [
-   "2026-12-07",
-   "2026-12-16"
+   "2026-12-07"
   ]
  },
  {
@@ -331,7 +330,9 @@
    "Bland pasta, løk, brokkoli, skinke, erter og mais med den hvite sausen i en ildfast form. Dryss revet ost over.",
    "Stek midt i ovnen i ca. 20 minutter, til osten er gyllen og brokkolien er mør."
   ],
-  "brukt": []
+  "brukt": [
+   "2026-12-16"
+  ]
  },
  {
   "rett": "Pizza med skinke og ost",
