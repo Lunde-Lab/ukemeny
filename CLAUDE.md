@@ -26,10 +26,11 @@ Middagsplaner som statiske sider på GitHub Pages. Data ligger i `uker/*.json`, 
 Basert på Helsedirektoratets kostråd og tallerkenmodellen. Gjelder uken som helhet, ikke strengt for hver dag. **Alt skal føles naturlig for retten**: ikke tving inn tilbehør som ikke hører til (f.eks. brokkoli ved siden av pizza). Grønnsaker kommer heller inn i selve retten: i sausen, i fyllet, på pizzaen, eller som tilbehør som passer til.
 - Hver middag har en proteinkilde, karbohydrater (helst poteter, fullkorn/grov pasta eller ris) og grønnsaker, på den måten som passer retten.
 - Fisk til middag 2–3 ganger i uken, minst én gang fet fisk (laks, ørret, makrell). Fisken er for barna og den andre voksne. Den allergiske voksne får alternativ som vanlig.
-- Begrens rødt kjøtt (kjøttdeig, svin, storfe) og bearbeidet kjøtt (skinke, pølser, bacon): ca. 350 g tilberedt rødt kjøtt per person per uke er rådet. Velg heller fisk, kylling og bønner/linser.
+- Begrens rødt kjøtt (kjøttdeig, svin, storfe) og bearbeidet kjøtt (skinke, pølser, bacon): ca. 350 g tilberedt rødt kjøtt per person per uke er rådet. Velg heller fisk, kylling og bønner.
 - Maks én «tung» rett i uken (pizza, lasagne, burger, pølser), og ikke flere dager på rad.
 - Variasjon: ikke de samme grønnsakene hver dag.
-- **Den allergiske voksne** får mer rødt kjøtt enn anbefalt, siden fisk og fjørkre er utelukket. Tell det ikke mot grensen for vedkommende. Der det er naturlig, bruk **vegetar** som alternativ (f.eks. taco med bønner, linsegryte, pasta med grønnsakssaus) for å få ned rødt kjøtt. Vegetaralternativet er også uten egg og nøtter.
+- **Den allergiske voksne** får mer rødt kjøtt enn anbefalt, siden fisk og fjørkre er utelukket. Tell det ikke mot grensen for vedkommende. Der det er naturlig, bruk **vegetar** som alternativ (f.eks. taco med bønner, pasta med grønnsakssaus, grønnsaksgryte med bønner) for å få ned rødt kjøtt. Vegetaralternativet er også uten egg og nøtter.
+- **Ikke bruk linser.** Ingen spiser det.
 - Kontroller tallene mot Helsedirektoratets gjeldende kostråd hvis det er tvil.
 
 ## Stil
