@@ -282,6 +282,34 @@
   ]
  },
  {
+  "rett": "Pasta à la Papa",
+  "stjerne": true,
+  "likte_ikke": false,
+  "tid": "ca. 45 min",
+  "personer": "2 voksne, 2 barn",
+  "alternativ": "Samme",
+  "ingredienser": [
+   "300 g tørr pasta uten egg (f.eks. penne eller makaroni)",
+   "ca. 200 g bogskinke uten fjørkre",
+   "1 brokkoli",
+   "1 løk",
+   "1 dl erter (frosne)",
+   "1 dl mais",
+   "40 g smør, 4 ss hvetemel og 5 dl melk (til hvit saus)",
+   "Ca. 200 g revet ost",
+   "Olje, salt og pepper"
+  ],
+  "steg": [
+   "Sett ovnen på 180 °C. Kok pasta etter anvisning på pakken, men ca. 1 minutt kortere enn anvist, siden den skal steke i ovnen. Hell av vannet.",
+   "Hakk løken fint og stek den myk i litt olje i en panne i ca. 5 minutter.",
+   "Skjær brokkolien i små buketter og skinken i terninger eller strimler.",
+   "Lag hvit saus: smelt smør i en kjele, rør inn melet og tilsett melken litt etter litt under omrøring. La det koke opp og småkoke i 3–5 minutter til sausen er jevn og litt tykk. Smak til med salt og pepper.",
+   "Bland pasta, løk, brokkoli, skinke, erter og mais med den hvite sausen i en ildfast form. Dryss revet ost over.",
+   "Stek midt i ovnen i ca. 20 minutter, til osten er gyllen og brokkolien er mør."
+  ],
+  "brukt": []
+ },
+ {
   "rett": "Pizza med skinke og ost",
   "stjerne": false,
   "likte_ikke": false,
