@@ -68,6 +68,10 @@ ul,ol{margin:0;padding-left:22px}li{margin-bottom:6px}
 .up{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:52px;height:52px;border-radius:50%;border:0;padding:0;background:var(--t);color:var(--bg);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.3);cursor:pointer;visibility:hidden;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s}
 .up.vis{visibility:visible;opacity:1;transform:none}
 .st{width:.85em;height:.85em;margin-left:.3em;fill:var(--i);vertical-align:-.05em}
+.exp{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;padding:0 20px 10px}
+.exp button{min-height:44px;border:0;border-radius:999px;padding:0 20px;background:var(--t);color:var(--bg);font-family:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.exp small{flex-basis:100%;color:var(--m);font-size:13px;font-weight:600}
+#kmsg{color:var(--m);font-size:14px;font-weight:700}
 .uker{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 .uker a{display:block;font-weight:800;text-decoration:none;padding:16px 20px}
 """.replace("%MORK%", mork).replace("%LYS%", lys)
@@ -178,6 +182,14 @@ def week_page(w, slug, p, alle, uker="", stjerner=()):
           f"var K='meny-{slug}';var s={{}};try{{s=JSON.parse(localStorage.getItem(K))||{{}}}}catch(e){{}}"
           "document.querySelectorAll('input').forEach(function(b){b.checked=!!s[b.id];b.onchange=function(){s[b.id]=b.checked;"
           "try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}}});"
+          "var kb=document.getElementById('kopier'),km=document.getElementById('kmsg');"
+          "kb.onclick=function(){var L=[];document.querySelectorAll('.shop label').forEach(function(l){if(l.querySelector('input').checked)return;"
+          "var n=l.querySelector('span').textContent,q=l.querySelector('q').textContent;L.push(q?n+' – '+q:n)});var t=L.join('\\n');"
+          "function ok(){km.textContent=L.length+' varer kopiert'}"
+          "function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();"
+          "try{document.execCommand('copy');ok()}catch(e){km.textContent='Kunne ikke kopiere'}a.remove()}"
+          "if(!L.length){km.textContent='Alt er krysset av';return}"
+          "if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb()};"
           "var u=document.getElementById('up');function v(){u.classList.toggle('vis',scrollY>500)}"
           "addEventListener('scroll',v,{passive:true});v();u.onclick=function(){scrollTo({top:0,behavior:'smooth'})};"
           f"if('serviceWorker' in navigator)navigator.serviceWorker.register('{p}sw.js');")
@@ -188,7 +200,7 @@ def week_page(w, slug, p, alle, uker="", stjerner=()):
             f'<div><h1>Ukas middager</h1><p class="sub"><span>{e(dato)}</span>' + (f" · <span>{e(felles)}</span>" if felles else "") + '</p></div>'
             f'<a href="{alle}">Alle uker →</a></header>'
             f'<div class="days{n_cls}" style="--n:{len(D)}">{tiles}</div>'
-            f'<details class="card" id="handle"><summary>Handleliste {CHEVRON}</summary><div class="shop">{shop}</div></details>'
+            f'<details class="card" id="handle"><summary>Handleliste {CHEVRON}</summary><div class="exp"><button type="button" id="kopier">Kopier til Påminnelser</button><span id="kmsg" role="status"></span><small>Kopierer varene som ikke er krysset av, én per linje. Lim inn i en liste i Påminnelser.</small></div><div class="shop">{shop}</div></details>'
             f'<h2>Oppskrifter</h2><div class="rec">{rec}</div>{uker}'
             f'</main><button class="up" id="up" type="button" aria-label="Til toppen">{UP}</button><script>{js}</script></body></html>')
 
