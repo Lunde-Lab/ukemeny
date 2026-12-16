@@ -70,6 +70,7 @@ ul,ol{margin:0;padding-left:22px}li{margin-bottom:6px}
 .st{width:.85em;height:.85em;margin-left:.3em;fill:var(--i);vertical-align:-.05em}
 .exp{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;padding:0 20px 10px}
 .exp button{min-height:44px;border:0;border-radius:999px;padding:0 20px;background:var(--t);color:var(--bg);font-family:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.exp .sek{background:transparent;color:var(--t);box-shadow:inset 0 0 0 2px var(--l)}
 .exp small{flex-basis:100%;color:var(--m);font-size:13px;font-weight:600}
 #kmsg{color:var(--m);font-size:14px;font-weight:700}
 .uker{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
@@ -182,14 +183,18 @@ def week_page(w, slug, p, alle, uker="", stjerner=()):
           f"var K='meny-{slug}';var s={{}};try{{s=JSON.parse(localStorage.getItem(K))||{{}}}}catch(e){{}}"
           "document.querySelectorAll('input').forEach(function(b){b.checked=!!s[b.id];b.onchange=function(){s[b.id]=b.checked;"
           "try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}}});"
-          "var kb=document.getElementById('kopier'),km=document.getElementById('kmsg');"
-          "kb.onclick=function(){var L=[];document.querySelectorAll('.shop label').forEach(function(l){if(l.querySelector('input').checked)return;"
-          "var n=l.querySelector('span').textContent,q=l.querySelector('q').textContent;L.push(q?n+' – '+q:n)});var t=L.join('\\n');"
+          "var kb=document.getElementById('kopier'),sb=document.getElementById('send'),km=document.getElementById('kmsg');"
+          "function items(){var L=[];document.querySelectorAll('.shop label').forEach(function(l){if(l.querySelector('input').checked)return;"
+          "var n=l.querySelector('span').textContent,q=l.querySelector('q').textContent;L.push(q?n+' – '+q:n)});return L}"
+          "sb.onclick=function(){var L=items();if(!L.length){km.textContent='Alt er krysset av';return}"
+          "km.textContent='Sender '+L.length+' varer …';"
+          "location.href='shortcuts://run-shortcut?name='+encodeURIComponent('Handleliste til Påminnelser')+'&input=text&text='+encodeURIComponent(L.join('\\n'))+'&x-success='+encodeURIComponent(location.href.split('#')[0])};"
+          "kb.onclick=function(){var L=items(),t=L.join('\\n');"
           "function ok(){km.textContent=L.length+' varer kopiert'}"
           "function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();"
           "try{document.execCommand('copy');ok()}catch(e){km.textContent='Kunne ikke kopiere'}a.remove()}"
           "if(!L.length){km.textContent='Alt er krysset av';return}"
-          "if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb()};"
+          'if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb()};'
           "var u=document.getElementById('up');function v(){u.classList.toggle('vis',scrollY>500)}"
           "addEventListener('scroll',v,{passive:true});v();u.onclick=function(){scrollTo({top:0,behavior:'smooth'})};"
           f"if('serviceWorker' in navigator)navigator.serviceWorker.register('{p}sw.js');")
@@ -200,7 +205,7 @@ def week_page(w, slug, p, alle, uker="", stjerner=()):
             f'<div><h1>Ukas middager</h1><p class="sub"><span>{e(dato)}</span>' + (f" · <span>{e(felles)}</span>" if felles else "") + '</p></div>'
             f'<a href="{alle}">Alle uker →</a></header>'
             f'<div class="days{n_cls}" style="--n:{len(D)}">{tiles}</div>'
-            f'<details class="card" id="handle"><summary>Handleliste {CHEVRON}</summary><div class="exp"><button type="button" id="kopier">Kopier til Påminnelser</button><span id="kmsg" role="status"></span><small>Kopierer varene som ikke er krysset av, én per linje. Lim inn i en liste i Påminnelser.</small></div><div class="shop">{shop}</div></details>'
+            f'<details class="card" id="handle"><summary>Handleliste {CHEVRON}</summary><div class="exp"><button type="button" id="send">Send til Påminnelser</button><button type="button" id="kopier" class="sek">Kopier</button><span id="kmsg" role="status"></span><small>Hver vare som ikke er krysset av blir en egen påminnelse (krever Snarveien «Handleliste til Påminnelser»).</small></div><div class="shop">{shop}</div></details>'
             f'<h2>Oppskrifter</h2><div class="rec">{rec}</div>{uker}'
             f'</main><button class="up" id="up" type="button" aria-label="Til toppen">{UP}</button><script>{js}</script></body></html>')
 
