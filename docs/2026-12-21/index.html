@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Ukemeny – 21.–22. des</title><link rel="manifest" href="../manifest.webmanifest"><link rel="icon" href="../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ukemeny"><meta name="theme-color" content="#FBFAF7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#12141A" media="(prefers-color-scheme: dark)"><style>
+:root{--bg:#FBFAF7;--c:#fff;--t:#1B1F2A;--m:#4B5263;--l:#E6E7EB;--p:#fff;color-scheme:light dark}
+.c0{--b:#FFE3D6;--i:#9A3412}.c1{--b:#DCEBFF;--i:#1E40AF}.c2{--b:#FFF1C2;--i:#854D0E}.c3{--b:#E0F2E3;--i:#166534}.c4{--b:#EEE3FA;--i:#6B21A8}.c5{--b:#FCE1EC;--i:#9D174D}.c6{--b:#D7F2F0;--i:#115E59}
+@media(prefers-color-scheme:dark){:root{--bg:#12141A;--c:#1B1F2A;--t:#EEF0F4;--m:#A3A9B8;--l:#2C313D;--p:#12141A}.c0{--b:#3A241B;--i:#FFB899}.c1{--b:#1C2A40;--i:#9EC5FF}.c2{--b:#362D14;--i:#FFE07A}.c3{--b:#1B3222;--i:#9CDBA8}.c4{--b:#2C2140;--i:#CDB2F2}.c5{--b:#3A1C29;--i:#F9A8D4}.c6{--b:#173230;--i:#7DD3C8}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--t);font:500 16px/1.5 ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}
+main{max-width:1280px;margin:auto;padding:max(24px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 64px max(16px,env(safe-area-inset-left))}
+.top{display:flex;align-items:center;gap:12px}.top>div{min-width:0}
+.logo{width:44px;height:44px;border-radius:11px}
+h1{margin:0;font-size:28px;line-height:1.1;font-weight:900}
+.sub{margin:2px 0 0;color:var(--m);font-weight:700;font-size:15px}.sub span{white-space:nowrap}
+.top>a{margin-left:auto;font-weight:800;font-size:15px;text-decoration:none;padding:10px 0;white-space:nowrap}
+.days{display:grid;gap:12px;margin-top:20px}
+.day{display:flex;gap:14px;align-items:center;background:var(--b);border-radius:20px;padding:14px 16px;text-decoration:none}
+.x{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.dag{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--i)}
+.rett{font-size:18px;font-weight:800;line-height:1.2}
+.alt{font-size:13px;font-weight:600;color:var(--m)}
+.tid{font-size:13px;font-weight:800;background:var(--p);border-radius:999px;padding:6px 10px;white-space:nowrap}
+.se{display:none}
+@media(min-width:700px){
+main{padding-left:40px;padding-right:40px}h1{font-size:36px}.logo{width:52px;height:52px;border-radius:13px}
+.days{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.day{flex-direction:column;align-items:stretch;gap:10px;padding:18px;min-height:240px}
+.x{flex:none;gap:10px}.rett{font-size:20px;hyphens:auto}.tid{align-self:flex-start}
+.se{display:block;margin-top:auto;font-size:14px;font-weight:800;color:var(--i)}}
+@media(min-width:1180px){.days{grid-template-columns:repeat(var(--n),minmax(0,1fr))}.n7 .rett{font-size:18px}}
+.card{background:var(--c);border:1px solid var(--l);border-radius:22px;padding:18px 20px}
+details.card{margin-top:24px;padding:0}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:18px 20px;font-size:22px;font-weight:900}
+summary::-webkit-details-marker{display:none}
+summary svg{transition:transform .2s}details[open] summary svg{transform:rotate(180deg)}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px 28px;padding:0 20px 20px}
+.shop h3{margin:10px 0 2px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--m)}
+.vare{display:flex;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--l);font-weight:600;font-size:15px;cursor:pointer}
+.vare span{flex:1}q{quotes:none;color:var(--m);font-size:14px;text-align:right}
+input{width:20px;height:20px;margin:0;accent-color:var(--t)}input:checked+span{text-decoration:line-through;color:var(--m)}
+h2{margin:36px 0 14px;font-size:24px;font-weight:900}
+.rec{display:grid;gap:14px}
+@media(min-width:900px){.rec{grid-template-columns:repeat(2,minmax(0,1fr))}}
+article{scroll-margin-top:16px}
+.tag{display:inline-block;background:var(--b);color:var(--i);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+article h3{margin:10px 0 2px;font-size:22px;font-weight:900;line-height:1.2}
+.meta{margin:0;color:var(--m);font-size:14px;font-weight:600}
+h4{margin:16px 0 6px;font-size:15px;font-weight:800}
+ul,ol{margin:0;padding-left:22px}li{margin-bottom:6px}
+.opp{display:inline-block;margin-top:12px;font-size:14px;font-weight:800;color:var(--m);text-decoration:none}
+.up{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:52px;height:52px;border-radius:50%;border:0;padding:0;background:var(--t);color:var(--bg);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.3);cursor:pointer;visibility:hidden;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s}
+.up.vis{visibility:visible;opacity:1;transform:none}
+.st{width:.85em;height:.85em;margin-left:.3em;fill:var(--i);vertical-align:-.05em}
+.exp{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;padding:0 20px 10px}
+.exp button,.exp .btn{display:inline-flex;align-items:center;text-decoration:none;min-height:44px;border:0;border-radius:999px;padding:0 20px;background:var(--t);color:var(--bg);font-family:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.exp .sek{background:transparent;color:var(--t);box-shadow:inset 0 0 0 2px var(--l)}
+.exp small{flex-basis:100%;color:var(--m);font-size:13px;font-weight:600}
+.uker{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.uker a{display:block;font-weight:800;text-decoration:none;padding:16px 20px}
+</style></head><body><main><header class="top" id="top"><img class="logo" src="../icon.svg" alt=""><div><h1>Ukas middager</h1><p class="sub"><span>21.–22. des</span> · <span>2 voksne, 1 barn</span></p></div><a href="../#uker">Alle uker →</a></header><div class="days" style="--n:2"><a class="day c0" href="#d0"><span class="x"><span class="dag">Mandag 21.12</span><span class="rett">Kyllingwraps</span><span class="alt">Alternativ: Wraps med biffstrimler</span></span><span class="tid">ca. 15 min</span><span class="se">Se oppskrift →</span></a><a class="day c1" href="#d1"><span class="x"><span class="dag">Tirsdag 22.12</span><span class="rett">Ovnsbakt torsk med potetmos og erter</span><span class="alt">Alternativ: Svinekotelett med samme tilbehør</span></span><span class="tid">ca. 35 min</span><span class="se">Se oppskrift →</span></a></div><details class="card" id="handle"><summary>Handleliste <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="exp"><a class="btn" href="https://api.getbring.com/rest/bringrecipes/deeplink?url=https://lunde-lab.github.io/ukemeny/2026-12-21/handleliste/&amp;source=web&amp;baseQuantity=1&amp;requestedQuantity=1">Send til Bring!</a></div><div class="shop"><div><h3>Kjøtt og fisk</h3><div class='vare'><span>Torskefilet</span><q>ca. 350 g</q></div><div class='vare'><span>Svinekoteletter</span><q>1–2 stk</q></div><div class='vare'><span>Biffstrimler, umarinert</span><q>ca. 150 g</q></div></div><div><h3>Frukt og grønt</h3><div class='vare'><span>Poteter</span><q>ca. 1 kg</q></div><div class='vare'><span>Salat</span><q>1 stk</q></div><div class='vare'><span>Agurk</span><q>1 stk</q></div><div class='vare'><span>Tomater</span><q>2–3 stk</q></div><div class='vare'><span>Sitron</span><q>1 stk</q></div><div class='vare'><span>Frosne erter</span><q>1 pose</q></div></div><div><h3>Meieri</h3><div class='vare'><span>Melk</span><q>1 liten</q></div><div class='vare'><span>Smør</span><q>1 pk</q></div><div class='vare'><span>Rømme</span><q>1 beger</q></div></div><div><h3>Brød og bakst</h3><div class='vare'><span>Lefser uten egg og nøtter</span><q>6 stk</q></div></div><div><h3>Tørrvarer og hermetikk</h3><div class='vare'><span>Mais</span><q>1 boks</q></div><div class='vare'><span>Urtekrydder til dressing</span><q>1 stk</q></div></div><div><h3>Basisvarer</h3><div class='vare'><span>Olje</span><q></q></div><div class='vare'><span>Salt og pepper</span><q></q></div></div></div></details><h2>Oppskrifter</h2><div class="rec"><article class='card c0' id='d0'><span class='tag'>Mandag 21.12</span><h3>Kyllingwraps</h3><p class='meta'>ca. 15 min</p><p class='meta'>Alternativ: Wraps med biffstrimler</p><h4>Ingredienser</h4><ul><li>Ca. 3 kyllinglår fra søndag (rester)</li><li>Ca. 150 g biffstrimler</li><li>6 lefser uten egg og nøtter</li><li>Salat, agurk, tomat, 1 boks mais</li><li>Rømme og urtekrydder til dressing</li><li>Olje, salt og pepper</li></ul><h4>Fremgangsmåte</h4><ol><li>Rør sammen dressingen og kutt grønnsakene. Sett av egne skåler til den allergiske voksne.</li><li>Stek biffstrimlene i egen panne. Dekk til og sett unna.</li><li>Dra kjøttet av kyllinglårene, strimle det og varm det i en annen panne med litt olje, salt og pepper.</li><li>Varm lefsene og server med egne skjeer til hver skål.</li></ol><a class='opp' href='#top'>↑ Til ukeplanen</a></article><article class='card c1' id='d1'><span class='tag'>Tirsdag 22.12</span><h3>Ovnsbakt torsk med potetmos og erter</h3><p class='meta'>ca. 35 min</p><p class='meta'>Alternativ: Svinekotelett med samme tilbehør</p><h4>Ingredienser</h4><ul><li>Ca. 350 g torskefilet</li><li>1–2 svinekoteletter</li><li>Ca. 1 kg poteter</li><li>1 dl melk og 1 ss smør</li><li>1 pose frosne erter</li><li>Sitron, olje, salt og pepper</li></ul><h4>Fremgangsmåte</h4><ol><li>Sett ovnen på 200 °C. Kok potetene møre i lettsaltet vann.</li><li>Stek koteletten i egen panne til den er gjennomstekt. Dekk til og sett unna.</li><li>Legg torsken i en form med olje, salt og sitron. Stek i ca. 12–15 minutter.</li><li>Kok erter i 2–3 minutter. Sett av en porsjon til den allergiske voksne.</li><li>Mos potetene med melk og smør. Sett av en porsjon til den allergiske voksne før fisken serveres.</li></ol><a class='opp' href='#top'>↑ Til ukeplanen</a></article></div></main><button class="up" id="up" type="button" aria-label="Til toppen"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><script>function o(){if(location.hash==='#handle')document.getElementById('handle').open=true}addEventListener('hashchange',o);o();var u=document.getElementById('up');function v(){u.classList.toggle('vis',scrollY>500)}addEventListener('scroll',v,{passive:true});v();u.onclick=function(){scrollTo({top:0,behavior:'smooth'})};if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js');</script></body></html>

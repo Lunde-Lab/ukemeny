@@ -1,0 +1,56 @@
+{
+  "tittel": "Ukemeny 21.–22. des",
+  "dager": [
+    {
+      "dag": "Mandag 21.12",
+      "personer": "2 voksne, 1 barn",
+      "rett": "Kyllingwraps",
+      "alternativ": "Wraps med biffstrimler",
+      "tid": "ca. 15 min",
+      "ingredienser": [
+        "Ca. 3 kyllinglår fra søndag (rester)",
+        "Ca. 150 g biffstrimler",
+        "6 lefser uten egg og nøtter",
+        "Salat, agurk, tomat, 1 boks mais",
+        "Rømme og urtekrydder til dressing",
+        "Olje, salt og pepper"
+      ],
+      "steg": [
+        "Rør sammen dressingen og kutt grønnsakene. Sett av egne skåler til den allergiske voksne.",
+        "Stek biffstrimlene i egen panne. Dekk til og sett unna.",
+        "Dra kjøttet av kyllinglårene, strimle det og varm det i en annen panne med litt olje, salt og pepper.",
+        "Varm lefsene og server med egne skjeer til hver skål."
+      ]
+    },
+    {
+      "dag": "Tirsdag 22.12",
+      "personer": "2 voksne, 1 barn",
+      "rett": "Ovnsbakt torsk med potetmos og erter",
+      "alternativ": "Svinekotelett med samme tilbehør",
+      "tid": "ca. 35 min",
+      "ingredienser": [
+        "Ca. 350 g torskefilet",
+        "1–2 svinekoteletter",
+        "Ca. 1 kg poteter",
+        "1 dl melk og 1 ss smør",
+        "1 pose frosne erter",
+        "Sitron, olje, salt og pepper"
+      ],
+      "steg": [
+        "Sett ovnen på 200 °C. Kok potetene møre i lettsaltet vann.",
+        "Stek koteletten i egen panne til den er gjennomstekt. Dekk til og sett unna.",
+        "Legg torsken i en form med olje, salt og sitron. Stek i ca. 12–15 minutter.",
+        "Kok erter i 2–3 minutter. Sett av en porsjon til den allergiske voksne.",
+        "Mos potetene med melk og smør. Sett av en porsjon til den allergiske voksne før fisken serveres."
+      ]
+    }
+  ],
+  "handleliste": {
+    "Kjøtt og fisk": [["Torskefilet", "ca. 350 g"], ["Svinekoteletter", "1–2 stk"], ["Biffstrimler, umarinert", "ca. 150 g"]],
+    "Frukt og grønt": [["Poteter", "ca. 1 kg"], ["Salat", "1 stk"], ["Agurk", "1 stk"], ["Tomater", "2–3 stk"], ["Sitron", "1 stk"], ["Frosne erter", "1 pose"]],
+    "Meieri": [["Melk", "1 liten"], ["Smør", "1 pk"], ["Rømme", "1 beger"]],
+    "Brød og bakst": [["Lefser uten egg og nøtter", "6 stk"]],
+    "Tørrvarer og hermetikk": [["Mais", "1 boks"], ["Urtekrydder til dressing", "1 stk"]],
+    "Basisvarer": [["Olje", ""], ["Salt og pepper", ""]]
+  }
+}
