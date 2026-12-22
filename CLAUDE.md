@@ -42,6 +42,7 @@ Basert på Helsedirektoratets kostråd og tallerkenmodellen. Gjelder uken som he
 - Ikke gjenta samme rett ofte. Se på forrige ukers filer.
 - Siden skal ikke ha «Sjekk»-merker eller allergi-bokser. Handlelisten ligger i en nedtrekksmeny (det gjør `build.py` allerede).
 - Mengder er anslag, tilpasset antall personer.
+- Handlelisten har ikke basisvarer: olje, salt, pepper, krydder, sukker og lignende. De står bare i oppskriftene.
 
 ## JSON-format
 `tittel`, `dager[]` (`dag`, `personer`, `nr`), `handleliste` (kategori → liste av `[vare, mengde]`).
