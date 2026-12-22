@@ -30,7 +30,10 @@ main{max-width:1280px;margin:auto;padding:max(24px,env(safe-area-inset-top)) max
 .logo{width:44px;height:44px;border-radius:11px}
 h1{margin:0;font-size:28px;line-height:1.1;font-weight:900}
 .sub{margin:2px 0 0;color:var(--m);font-weight:700;font-size:15px}.sub span{white-space:nowrap}
-.top>a{margin-left:auto;font-weight:800;font-size:15px;text-decoration:none;padding:10px 0;white-space:nowrap}
+.top>nav{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end}.top>nav a{font-weight:800;font-size:15px;text-decoration:none;padding:4px 0;white-space:nowrap}
+#sok{width:100%;height:48px;margin-top:20px;padding:0 18px;border:1px solid var(--l);border-radius:999px;background:var(--c);color:var(--t);font:inherit}
+.nrliste{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin:12px 0 28px}
+.nrliste a{display:flex;gap:12px;padding:12px 18px;font-weight:700;text-decoration:none}.nrliste a[hidden]{display:none}.nrliste b{min-width:1.6em;color:var(--m)}
 .days{display:grid;gap:12px;margin-top:20px}
 .day{display:flex;gap:14px;align-items:center;background:var(--b);border-radius:20px;padding:14px 16px;text-decoration:none}
 .x{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
@@ -106,32 +109,25 @@ e.respondWith(fetch(e.request).then(r=>{if(r.ok){const c=r.clone();caches.open('
 """
 
 
-def synk_bibliotek(path, weeks):
-    """Samler alle retter fra uker/*.json i oppskrifter.json. Beholder stjerne. Returnerer stjernemerkede retter."""
-    gammel, brukt = {}, {}
-    if os.path.exists(path):
-        gammel = {r["rett"]: r for r in json.load(open(path, encoding="utf-8"))}
-    for slug, w in sorted(weeks, key=lambda x: x[0]):  # eldst først, så nyeste versjon vinner
-        for d in w["dager"]:
-            old = gammel.get(d["rett"], {})
-            brukt.setdefault(d["rett"], set()).add(slug)
-            gammel[d["rett"]] = {
-                "rett": d["rett"],
-                "stjerne": old.get("stjerne", False),
-                "likte_ikke": old.get("likte_ikke", False),
-                "tid": d["tid"],
-                "personer": d.get("personer", w.get("personer", "")),
-                "alternativ": d.get("alternativ", "Samme"),
-                "ingredienser": d["ingredienser"],
-                "steg": d["steg"],
-                "brukt": [],
-            }
-    for r in gammel.values():
-        r["brukt"] = sorted(brukt.get(r["rett"], ()))
-    liste = sorted(gammel.values(), key=lambda r: r["rett"].lower())
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(liste, f, ensure_ascii=False, indent=1); f.write("\n")
-    return {r["rett"] for r in liste if r["stjerne"]}
+def les_bibliotek(path):
+    """oppskrifter.json er fasiten. Returnerer {nr: oppskrift}."""
+    lib = {}
+    for r in json.load(open(path, encoding="utf-8")):
+        if r["nr"] in lib:
+            raise SystemExit(f"Nr. {r['nr']} er brukt på to oppskrifter")
+        lib[r["nr"]] = r
+    return lib
+
+
+def hent_uke(path, lib):
+    """Fyller ut hver dag i uken med oppskriften den viser til."""
+    w = json.load(open(path, encoding="utf-8"))
+    for i, d in enumerate(w["dager"]):
+        if d["nr"] not in lib:
+            raise SystemExit(f"{path}: finner ikke oppskrift nr. {d['nr']}")
+        r = lib[d["nr"]]
+        w["dager"][i] = {**r, **d, "oppskrift_for": r["personer"]}
+    return w
 
 
 def head(title, p):
@@ -149,14 +145,52 @@ def head(title, p):
             f'<style>{CSS}</style></head><body><main>')
 
 
-def week_page(w, slug, p, alle, uker="", stjerner=()):
+def innhold(r):
+    return ("<h4>Ingredienser</h4><ul>" + "".join(f"<li>{e(x)}</li>" for x in r["ingredienser"])
+            + "</ul><h4>Fremgangsmåte</h4><ol>" + "".join(f"<li>{e(x)}</li>" for x in r["steg"]) + "</ol>")
+
+
+UP_JS = ("var u=document.getElementById('up');function v(){u.classList.toggle('vis',scrollY>500)}"
+         "addEventListener('scroll',v,{passive:true});v();u.onclick=function(){scrollTo({top:0,behavior:'smooth'})};")
+
+UP_KNAPP = f'<button class="up" id="up" type="button" aria-label="Til toppen">{UP}</button>'
+
+
+def oppskrift_side(lib):
+    """Alle oppskriftene, sortert på nummer, med søk."""
+    R = [lib[n] for n in sorted(lib)]
+    star = lambda r: STAR if r["stjerne"] else ""
+    liste = "".join(
+        f"<a class='card' href='#nr{r['nr']}' data-s='{e(str(r['nr']) + ' ' + r['rett'].lower())}'>"
+        f"<b>{r['nr']}</b><span>{e(r['rett'])}{star(r)}</span></a>" for r in R)
+    kort = "".join(
+        f"<article class='card c{(r['nr'] - 1) % 7}' id='nr{r['nr']}'><span class='tag'>Nr. {r['nr']}</span>"
+        f"<h3>{e(r['rett'])}{star(r)}</h3><p class='meta'>{e(r['tid'])} · {e(r['personer'])}</p>"
+        + (f"<p class='meta'>Alternativ: {e(r['alternativ'])}</p>" if r["alternativ"] != "Samme" else "")
+        + ("<p class='meta'>Barna likte ikke denne</p>" if r["likte_ikke"] else "")
+        + innhold(r) + "<a class='opp' href='#top'>↑ Til listen</a></article>"
+        for r in R)
+    js = ("var q=document.getElementById('sok');q.oninput=function(){var t=q.value.trim().toLowerCase();"
+          "document.querySelectorAll('[data-s]').forEach(function(a){"
+          "a.hidden=/^[0-9]+$/.test(t)?a.dataset.s.split(' ')[0]!==t:!a.dataset.s.includes(t)})};"
+          + UP_JS + "if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js');")
+    return (head("Ukemeny – oppskrifter", "../")
+            + '<header class="top" id="top"><img class="logo" src="../icon.svg" alt="">'
+            f'<div><h1>Oppskrifter</h1><p class="sub">{len(R)} retter</p></div>'
+            '<nav><a href="../">Ukas middager →</a></nav></header>'
+            '<input type="search" id="sok" placeholder="Søk på nummer eller navn" aria-label="Søk på nummer eller navn">'
+            f'<div class="nrliste">{liste}</div><div class="rec">{kort}</div>'
+            f'</main>{UP_KNAPP}<script>{js}</script></body></html>')
+
+
+def week_page(w, slug, p, alle, uker=""):
     D = w["dager"]; S = w["handleliste"]
     alle_p = [d.get("personer", w.get("personer", "")) for d in D]
     felles = max(set(alle_p), key=alle_p.count)  # vanligste antall personer, vises i toppen
     avvik = lambda d: d.get("personer", w.get("personer", "")) != felles
     dato = w["tittel"].removeprefix("Ukemeny ").strip()
     alt = lambda d: d.get("alternativ", "Samme") != "Samme"
-    star = lambda d: STAR if d["rett"] in stjerner else ""
+    star = lambda d: STAR if d["stjerne"] else ""
 
     tiles = "".join(
         f'<a class="day c{i % 7}" href="#d{i}"><span class="x"><span class="dag">{e(d["dag"])}</span>'
@@ -176,28 +210,28 @@ def week_page(w, slug, p, alle, uker="", stjerner=()):
     rec = "".join(
         f"<article class='card c{i % 7}' id='d{i}'><span class='tag'>{e(d['dag'])}</span>"
         f"<h3>{e(d['rett'])}{star(d)}</h3>"
-        f"<p class='meta'>{e(d['tid'])}" + (f" · {e(d['personer'])}" if avvik(d) else "") + "</p>"
+        f"<p class='meta'><a href='{p}oppskrifter/#nr{d['nr']}'>Nr. {d['nr']}</a> · {e(d['tid'])}"
+        + (f" · {e(d['personer'])}" if avvik(d) else "") + "</p>"
+        + (f"<p class='meta'>Mengdene er for {e(d['oppskrift_for'])}</p>" if d["oppskrift_for"] != d["personer"] else "")
         + (f"<p class='meta'>Alternativ: {e(d['alternativ'])}</p>" if alt(d) else "")
-        + "<h4>Ingredienser</h4><ul>" + "".join(f"<li>{e(x)}</li>" for x in d["ingredienser"])
-        + "</ul><h4>Fremgangsmåte</h4><ol>" + "".join(f"<li>{e(x)}</li>" for x in d["steg"])
-        + "</ol><a class='opp' href='#top'>↑ Til ukeplanen</a></article>"
+        + innhold(d)
+        + "<a class='opp' href='#top'>↑ Til ukeplanen</a></article>"
         for i, d in enumerate(D))
 
     js = ("function o(){if(location.hash==='#handle')document.getElementById('handle').open=true}"
           "addEventListener('hashchange',o);o();"
-          "var u=document.getElementById('up');function v(){u.classList.toggle('vis',scrollY>500)}"
-          "addEventListener('scroll',v,{passive:true});v();u.onclick=function(){scrollTo({top:0,behavior:'smooth'})};"
+          + UP_JS +
           f"if('serviceWorker' in navigator)navigator.serviceWorker.register('{p}sw.js');")
 
     n_cls = " n7" if len(D) > 5 else ""
     return (head("Ukemeny – " + dato, p)
             + f'<header class="top" id="top"><img class="logo" src="{p}icon.svg" alt="">'
             f'<div><h1>Ukas middager</h1><p class="sub"><span>{e(dato)}</span>' + (f" · <span>{e(felles)}</span>" if felles else "") + '</p></div>'
-            f'<a href="{alle}">Alle uker →</a></header>'
+            f'<nav><a href="{p}oppskrifter/">Oppskrifter →</a><a href="{alle}">Alle uker →</a></nav></header>'
             f'<div class="days{n_cls}" style="--n:{len(D)}">{tiles}</div>'
             f'<details class="card" id="handle"><summary>Handleliste {CHEVRON}</summary><div class="exp"><a class="btn" href="https://api.getbring.com/rest/bringrecipes/deeplink?url={BASE}{slug}/handleliste/&amp;source=web&amp;baseQuantity=1&amp;requestedQuantity=1">Send til Bring!</a></div><div class="shop">{shop}</div></details>'
             f'<h2>Oppskrifter</h2><div class="rec">{rec}</div>{uker}'
-            f'</main><button class="up" id="up" type="button" aria-label="Til toppen">{UP}</button><script>{js}</script></body></html>')
+            f'</main>{UP_KNAPP}<script>{js}</script></body></html>')
 
 
 BASE = "https://lunde-lab.github.io/ukemeny/"
@@ -236,9 +270,8 @@ def main():
     for f in glob.glob(os.path.join(root, "assets", "*")):
         shutil.copy(f, out)
     files = sorted(glob.glob(os.path.join(root, "uker", "*.json")), reverse=True)
-    weeks = [(os.path.splitext(os.path.basename(f))[0], json.load(open(f, encoding="utf-8"))) for f in files]
-
-    stjerner = synk_bibliotek(os.path.join(root, "oppskrifter.json"), weeks)
+    lib = les_bibliotek(os.path.join(root, "oppskrifter.json"))
+    weeks = [(os.path.splitext(os.path.basename(f))[0], hent_uke(f, lib)) for f in files]
     links = "".join(f'<a class="card" href="{s}/">{e(w["tittel"].removeprefix("Ukemeny ").strip())}</a>'
                     for s, w in weeks)
     uker = f'<h2 id="uker">Alle uker</h2><div class="uker">{links}</div>'
@@ -246,17 +279,19 @@ def main():
     for slug, w in weeks:
         os.makedirs(os.path.join(out, slug), exist_ok=True)
         open(os.path.join(out, slug, "index.html"), "w", encoding="utf-8").write(
-            week_page(w, slug, "../", "../#uker", "", stjerner))
+            week_page(w, slug, "../", "../#uker"))
         os.makedirs(os.path.join(out, slug, "handleliste"), exist_ok=True)
         open(os.path.join(out, slug, "handleliste", "index.html"), "w", encoding="utf-8").write(bring_page(w, slug))
     # Forsiden (og hjemskjerm-appen) viser nyeste uke, med alle uker nederst.
     slug, w = weeks[0]
-    open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(week_page(w, slug, "", "#uker", uker, stjerner))
+    open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(week_page(w, slug, "", "#uker", uker))
+    os.makedirs(os.path.join(out, "oppskrifter"), exist_ok=True)
+    open(os.path.join(out, "oppskrifter", "index.html"), "w", encoding="utf-8").write(oppskrift_side(lib))
     open(os.path.join(out, "manifest.webmanifest"), "w", encoding="utf-8").write(
         json.dumps(MANIFEST, ensure_ascii=False, indent=1))
     open(os.path.join(out, "sw.js"), "w", encoding="utf-8").write(SW)
     open(os.path.join(out, ".nojekyll"), "w").close()
-    print(f"Bygget {len(weeks)} uker, {len(stjerner)} med stjerne")
+    print(f"Bygget {len(weeks)} uker og {len(lib)} oppskrifter")
 
 
 if __name__ == "__main__":

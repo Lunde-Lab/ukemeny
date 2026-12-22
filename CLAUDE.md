@@ -3,15 +3,17 @@
 Middagsplaner som statiske sider på GitHub Pages. Data ligger i `uker/*.json`, `build.py` genererer `docs/`. Logo og hjemskjerm-ikoner ligger i `assets/` og kopieres til `docs/`. Forsiden viser alltid nyeste uke.
 
 ## Oppskriftsbibliotek
-- `oppskrifter.json` samler alle retter fra `uker/*.json` (oppskrift, tid, alternativ, hvilke uker den er brukt, og `stjerne`). `build.py` legger nye retter inn automatisk og beholder stjernene, så filen trenger sjelden redigeres for hånd.
-- **Stjerne:** når brukeren sier at barna likte en rett, sett `"stjerne": true` for den i `oppskrifter.json`, kjør `python3 build.py`, commit og push. Stjernen vises på siden. Fjern den med `false` hvis brukeren angrer.
+- `oppskrifter.json` er **fasiten** for alle oppskrifter (`nr`, `rett`, `stjerne`, `likte_ikke`, `tid`, `personer`, `alternativ`, `ingredienser`, `steg`). Ukefilene viser bare til dem med `nr`. `build.py` lager siden `docs/oppskrifter/` med alle.
+- **Nummer:** hver oppskrift har et fast nummer. Ny oppskrift får høyeste nummer + 1. Nummer endres eller gjenbrukes aldri, og oppskrifter slettes ikke.
+- **Endre en oppskrift** (brukeren viser gjerne til nummeret): rediger den i `oppskrifter.json`, kjør `python3 build.py`, commit og push. Endringen vises i alle uker der den er brukt. Handlelisten i ukefilene oppdateres ikke av seg selv, så juster den i nåværende og kommende uker.
+- **Stjerne:** når brukeren sier at barna likte en rett, sett `"stjerne": true`, bygg, commit og push. Stjernen vises på siden. Fjern den med `false` hvis brukeren angrer.
 - **Likte ikke:** retter med `"likte_ikke": true` skal ikke foreslås igjen. Sett det når brukeren sier at barna ikke liker en rett.
 
 ## Lage ny uke
 1. Spør bare om det som mangler: hvilke dager. Antall personer er alltid **2 voksne og yngste barn** (`"2 voksne, 1 barn"`), med mindre brukeren sier at eldste barn er med (da `"2 voksne, 2 barn"`, og husk at begge barna tåler ikke nøtter). Ikke spør om antall personer.
-   Se først i `oppskrifter.json`: foreslå gjerne stjernemerkede retter og retter som ikke er brukt på en stund (se `brukt`), og gjenbruk oppskriften i stedet for å lage ny. Skaler mengdene til antall personer (se `personer`), og sjekk at alternativet for allergisk voksen fortsatt passer. Lag nye retter bare når biblioteket ikke har noe passende.
+   Se først i `oppskrifter.json`: foreslå gjerne stjernemerkede retter og retter som ikke er brukt på en stund (se hvilke `nr` ukefilene viser til), og gjenbruk oppskriften i stedet for å lage ny. Passer ikke mengdene til antall personer (se `personer`), skaler dem i handlelisten, og sjekk at alternativet for allergisk voksen fortsatt passer. Lag nye retter bare når biblioteket ikke har noe passende.
 2. Foreslå planen som en kort tabell i svaret først (dag, middag, alternativ for allergisk voksen), med en kort næringsmerknad under (se «Næring»). Lag **ikke** filer før brukeren har godkjent.
-3. Når planen er godkjent: lag `uker/ÅÅÅÅ-MM-DD.json` (dato for første dag), samme format som de eksisterende filene.
+3. Når planen er godkjent: lag `uker/ÅÅÅÅ-MM-DD.json` (dato for første dag), samme format som de eksisterende filene. Nye retter legges først inn i `oppskrifter.json`.
 4. Kjør `python3 build.py`, sjekk at `docs/` ser riktig ut, commit og push til `main`. GitHub Pages publiserer fra `main` / `docs`.
 
 ## Allergier (gjelder all mat)
@@ -42,4 +44,4 @@ Basert på Helsedirektoratets kostråd og tallerkenmodellen. Gjelder uken som he
 - Mengder er anslag, tilpasset antall personer.
 
 ## JSON-format
-`tittel`, `dager[]` (`dag`, `personer`, `rett`, `alternativ`, `tid`, `ingredienser[]`, `steg[]`), `handleliste` (kategori → liste av `[vare, mengde]`).
+`tittel`, `dager[]` (`dag`, `personer`, `nr`), `handleliste` (kategori → liste av `[vare, mengde]`).
