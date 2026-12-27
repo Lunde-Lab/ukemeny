@@ -27,7 +27,7 @@
   "personer": "2 voksne, 2 barn",
   "alternativ": "Taco med kun kidneybønner",
   "ingredienser": [
-   "Ca. 15 fiskepinner uten egg",
+   "Ca. 15 fiskepinner",
    "2 bokser kidneybønner",
    "8 lefser",
    "Salat, tomat, ½ agurk, 1 boks mais",
@@ -118,7 +118,7 @@
   "ingredienser": [
    "Ca. 300 g kyllingfilet i strimler",
    "Ca. 200 g biffstrimler",
-   "6 lefser uten egg og nøtter",
+   "6 lefser",
    "Salat, tomat, 1 boks mais",
    "Rømme og urtekrydder til dressing",
    "Olje, salt og pepper"
@@ -163,7 +163,7 @@
   "personer": "2 voksne, 1 barn",
   "alternativ": "Samme",
   "ingredienser": [
-   "300 g tørr pasta uten egg",
+   "300 g tørr pasta",
    "400 g kjøttdeig",
    "1 løk og 2 gulrøtter",
    "1 boks hakkede tomater",
@@ -212,13 +212,13 @@
   "personer": "2 voksne, 1 barn",
   "alternativ": "Samme",
   "ingredienser": [
-   "Ca. 400 g kjøttboller uten egg",
+   "Ca. 400 g kjøttboller",
    "2 bokser knuste tomater",
    "1 løk",
    "1 ss grønnsaksbuljong",
    "Ca. 3 dl vann",
    "Olje, salt, pepper og litt sukker",
-   "Brød uten egg og nøtter"
+   "Brød"
   ],
   "steg": [
    "Finhakk løken og surr den i olje i en kjele.",
@@ -326,7 +326,7 @@
   "personer": "2 voksne, 2 barn",
   "alternativ": "Samme",
   "ingredienser": [
-   "300 g tørr pasta uten egg (f.eks. penne eller makaroni)",
+   "300 g tørr pasta (f.eks. penne eller makaroni)",
    "ca. 200 g bogskinke uten fjørkre",
    "1 brokkoli",
    "1 løk",
@@ -354,7 +354,7 @@
   "personer": "2 voksne, 2 barn",
   "alternativ": "Svinekotelett med samme tilbehør",
   "ingredienser": [
-   "6–8 fiskekaker uten egg og nøtter (sjekk ingredienslisten)",
+   "6–8 fiskekaker",
    "1–2 svinekoteletter",
    "Ca. 800 g poteter",
    "1 dl melk og 1 ss smør (til potetmos)",
@@ -379,7 +379,7 @@
   "personer": "2 voksne, 1 barn",
   "alternativ": "Svinekotelett (rester fra torsdag) med samme tilbehør",
   "ingredienser": [
-   "4 ferdigstekte kyllinglår uten egg og nøtter (sjekk ingredienslisten)",
+   "4 ferdigstekte kyllinglår",
    "1 svinekotelett fra torsdag (rester)",
    "Ca. 750 g poteter",
    "3 gulrøtter",
@@ -405,7 +405,7 @@
   "ingredienser": [
    "Ca. 3 kyllinglår fra søndag (rester)",
    "Ca. 150 g biffstrimler",
-   "6 lefser uten egg og nøtter",
+   "6 lefser",
    "Salat, agurk, tomat, 1 boks mais",
    "Rømme og urtekrydder til dressing",
    "Olje, salt og pepper"
@@ -455,7 +455,7 @@
    "400 g kjøttdeig",
    "1 løk og 2 gulrøtter",
    "1 boks hakkede tomater og 2 ss tomatpuré",
-   "Tørre lasagneplater uten egg",
+   "Tørre lasagneplater",
    "40 g smør, 4 ss hvetemel og 5 dl melk",
    "Ca. 150 g revet ost",
    "Olje, salt og pepper"

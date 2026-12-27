@@ -6,10 +6,10 @@
     {"dag": "Onsdag 30.12", "personer": "2 voksne, 2 barn", "nr": 2}
   ],
   "handleliste": {
-    "Kjøtt og fisk": [["Laksefilet", "ca. 450 g"], ["Svinekotelett", "1 stk"], ["Kjøttdeig", "ca. 500 g"], ["Fiskepinner uten egg", "ca. 15 stk"]],
+    "Kjøtt og fisk": [["Laksefilet", "ca. 450 g"], ["Svinekotelett", "1 stk"], ["Kjøttdeig", "ca. 500 g"], ["Fiskepinner", "ca. 15 stk"]],
     "Frukt og grønt": [["Brokkoli", "1 stk"], ["Sitron", "1 stk"], ["Løk", "1–2 stk"], ["Gulrøtter", "3 stk"], ["Hvitløk", "1 stk"], ["Salat", "1 stk"], ["Tomater", "3 stk"], ["Agurk", "1 stk"]],
     "Meieri": [["Rømme", "2 begre"], ["Revet ost", "1 pose"]],
-    "Brød og bakst": [["Lefser uten egg og nøtter", "8 stk"]],
-    "Tørrvarer og hermetikk": [["Ris", "4 dl"], ["Pasta uten egg", "ca. 400 g"], ["Hakkede tomater", "1–2 bokser"], ["Tomatpuré", "1 liten boks"], ["Kidneybønner", "2 bokser"], ["Mais", "1 boks"], ["Tacosaus", "1 glass"]]
+    "Brød og bakst": [["Lefser", "8 stk"]],
+    "Tørrvarer og hermetikk": [["Ris", "4 dl"], ["Pasta", "ca. 400 g"], ["Hakkede tomater", "1–2 bokser"], ["Tomatpuré", "1 liten boks"], ["Kidneybønner", "2 bokser"], ["Mais", "1 boks"], ["Tacosaus", "1 glass"]]
   }
 }
