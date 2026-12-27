@@ -17,7 +17,7 @@ Middagsplaner som statiske sider på GitHub Pages. Data ligger i `uker/*.json`, 
 4. Kjør `python3 build.py`, sjekk at `docs/` ser riktig ut, commit og push til `main`. GitHub Pages publiserer fra `main` / `docs`.
 
 ## Allergier (gjelder all mat)
-- **All mat er alltid uten nøtter og uten egg**, også alternativet til den allergiske voksne. Ingen unntak. Sjekk også ferdigvarer (pasta, brød, lompe, pizzabunn, kjøttboller, fiskepinner, saus, majones osv.) og velg oppskrifter og varer som finnes uten egg og nøtter. Men **ikke skriv «uten egg» eller «uten nøtter»** i oppskrifter, handlelister eller andre filer på siden. Familien vet det.
+- **All mat er alltid uten nøtter og uten egg**, også alternativet til den allergiske voksne. Ingen unntak. Sjekk også ferdigvarer (pasta, brød, lompe, pizzabunn, kjøttboller, fiskepinner, saus, majones osv.) og velg oppskrifter og varer som finnes uten egg og nøtter. Men **ikke skriv «uten egg» eller «uten nøtter»** i oppskrifter, handlelister eller andre filer på siden. Familien vet det. Skriv heller ikke i oppskriftene at noe skal settes av eller holdes adskilt for den allergiske voksne; ta bare med stegene som trengs for å lage alternativet.
 - Yngste barn: allergisk mot egg og nøtter.
 - Eldste barn: allergisk mot nøtter.
 - Den allergiske voksne: allergisk mot sjømat (inkl. fisk), fjørkre og egg. Selv tåler vedkommende litt egg, men det brukes ikke, fordi maten alltid er uten egg (yngste barn).
