@@ -41,7 +41,7 @@ Basert på Helsedirektoratets kostråd og tallerkenmodellen. Gjelder uken som he
 - Lettvint og barnevennlig. Én kjapp dag (maks ca. 20 min) hvis brukeren ber om det.
 - Ikke gjenta samme rett ofte. Se på forrige ukers filer.
 - Siden skal ikke ha «Sjekk»-merker eller allergi-bokser. Handlelisten ligger i en nedtrekksmeny (det gjør `build.py` allerede).
-- Familien har airfryer og bruker den mye. Bruk den i oppskriftene der det passer (f.eks. fisk, fiskepinner, potetbåter, koteletter).
+- Familien har airfryer og bruker den mye. Bruk den **kun til grønnsaker** (inkl. potetbåter) der det passer, aldri til kjøtt eller fisk.
 - Mengder er anslag, tilpasset antall personer.
 - Handlelisten har ikke basisvarer: olje, salt, pepper, krydder, sukker, hvetemel og lignende. De står bare i oppskriftene.
 
