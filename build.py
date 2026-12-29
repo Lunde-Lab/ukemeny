@@ -80,6 +80,9 @@ li label{display:block;position:relative;padding-left:30px;cursor:pointer}li lab
 ul.kryss{list-style:none;padding-left:0}
 .vake{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));min-height:52px;border:1px solid var(--l);border-radius:999px;padding:0 20px;background:var(--c);color:var(--t);font-family:inherit;font-weight:800;font-size:15px;box-shadow:0 4px 16px rgba(0,0,0,.2);cursor:pointer}
 .vake[hidden]{display:none}.vake[aria-pressed=true]{background:var(--t);color:var(--bg)}
+.antall{display:flex;align-items:center;gap:12px;margin-top:14px;font-weight:800}
+.antall button{width:44px;height:44px;border:0;border-radius:50%;background:var(--t);color:var(--bg);font:inherit;font-size:22px;cursor:pointer;touch-action:manipulation}
+li b{font-weight:inherit}
 .uker{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 .uker a{display:block;font-weight:800;text-decoration:none;padding:16px 20px}
 """.replace("%MORK%", mork).replace("%LYS%", lys)
@@ -149,11 +152,36 @@ def head(title, p):
             f'<style>{CSS}</style></head><body><main>')
 
 
+def antall(tekst):
+    """"2 voksne, 1 barn" -> 3."""
+    return sum(map(int, re.findall(r"\d+", tekst)))
+
+
 def innhold(r):
-    """Ingredienser og steg med avkryssingsbokser."""
-    punkter = lambda x: "".join(f"<li><label><input type='checkbox'><span>{e(t)}</span></label></li>" for t in x)
-    return ("<h4>Ingredienser</h4><ul class='kryss'>" + punkter(r["ingredienser"])
-            + "</ul><h4>Fremgangsmåte</h4><ol>" + punkter(r["steg"]) + "</ol>")
+    """Ingredienser og steg med avkryssingsbokser. Med "justerbar" kan antall personer endres."""
+    punkter = lambda x: "".join(f"<li><label><input type='checkbox'><span>{t}</span></label></li>" for t in x)
+    ingredienser = [e(t) for t in r["ingredienser"]]
+    velger = ""
+    if r.get("justerbar"):
+        grunn = antall(r.get("oppskrift_for", r["personer"]))  # mengdene i oppskriften gjelder for dette
+        valgt = antall(r["personer"])
+        ingredienser = [re.sub(r"\d+(?:,\d+)?", lambda m: f"<b data-m='{m[0].replace(',', '.')}'>"
+                               f"{skaler(m[0], valgt / grunn)}</b>", t) for t in ingredienser]
+        velger = (f"<div class='antall' data-grunn='{grunn}'><button type='button' data-d='-1' aria-label='Færre personer'>−</button>"
+                  f"<span><output>{valgt}</output> personer</span>"
+                  "<button type='button' data-d='1' aria-label='Flere personer'>+</button></div>")
+    return (velger + "<h4>Ingredienser</h4><ul class='kryss'>" + punkter(ingredienser)
+            + "</ul><h4>Fremgangsmåte</h4><ol>" + punkter(e(t) for t in r["steg"]) + "</ol>")
+
+
+def skaler(tall, faktor):
+    return f"{round(float(tall.replace(',', '.')) * faktor, 1):g}".replace(".", ",")
+
+
+ANTALL_JS = ("addEventListener('click',function(ev){var k=ev.target.closest('.antall button');if(!k)return;"
+             "var v=k.parentNode,o=v.querySelector('output'),n=Math.min(12,Math.max(1,+o.textContent+ +k.dataset.d));o.textContent=n;"
+             "v.parentNode.querySelectorAll('[data-m]').forEach(function(m){"
+             "m.textContent=String(Math.round(m.dataset.m*n/v.dataset.grunn*10)/10).replace('.',',')})});")
 
 
 # Knapp som holder skjermen våken mens man lager mat. Skjules der nettleseren ikke støtter det.
@@ -191,7 +219,7 @@ def oppskrift_side(lib):
     js = ("var q=document.getElementById('sok');q.oninput=function(){var t=q.value.trim().toLowerCase();"
           "document.querySelectorAll('[data-s]').forEach(function(a){"
           "a.hidden=/^[0-9]+$/.test(t)?a.dataset.s.split(' ')[0]!==t:!a.dataset.s.includes(t)})};"
-          + UP_JS + VAKE_JS + "if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js');")
+          + UP_JS + VAKE_JS + ANTALL_JS + "if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js');")
     return (head("Ukemeny – oppskrifter", "../")
             + '<header class="top" id="top"><img class="logo" src="../icon.svg" alt="">'
             f'<div><h1>Oppskrifter</h1><p class="sub">{len(R)} retter</p></div>'
@@ -253,7 +281,7 @@ def week_page(w, slug, p, alle, uker=""):
 
     js = ("function o(){if(location.hash==='#handle')document.getElementById('handle').open=true}"
           "addEventListener('hashchange',o);o();"
-          + UP_JS + VAKE_JS +
+          + UP_JS + VAKE_JS + ANTALL_JS +
           f"if('serviceWorker' in navigator)navigator.serviceWorker.register('{p}sw.js');")
 
     n_cls = " n7" if len(D) > 5 else ""

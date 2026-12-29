@@ -2,6 +2,7 @@
  {
   "nr": 1,
   "rett": "Risgrøt",
+  "justerbar": true,
   "stjerne": false,
   "likte_ikke": false,
   "tid": "ca. 10 min",

@@ -8,6 +8,7 @@ Middagsplaner som statiske sider på GitHub Pages. Data ligger i `uker/*.json`, 
 - **Endre en oppskrift** (brukeren viser gjerne til nummeret): rediger den i `oppskrifter.json`, kjør `python3 build.py`, commit og push. Endringen vises i alle uker der den er brukt. Handlelisten i ukefilene oppdateres ikke av seg selv, så juster den i nåværende og kommende uker.
 - **Stjerne:** når brukeren sier at barna likte en rett, sett `"stjerne": true`, bygg, commit og push. Stjernen vises på siden. Fjern den med `false` hvis brukeren angrer.
 - **Høytid:** retter med `"hoytid": true` skal bare brukes til høytider, aldri foreslås i en vanlig ukemeny.
+- **Justerbar:** `"justerbar": true` gir knapper for antall personer og skalerer alle tall i ingredienslisten. Brukes bare der brukeren ber om det.
 - **Likte ikke:** retter med `"likte_ikke": true` skal ikke foreslås igjen. Sett det når brukeren sier at barna ikke liker en rett.
 
 ## Bakst
