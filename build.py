@@ -177,10 +177,20 @@ def oppskrift_side(lib):
     return (head("Ukemeny – oppskrifter", "../")
             + '<header class="top" id="top"><img class="logo" src="../icon.svg" alt="">'
             f'<div><h1>Oppskrifter</h1><p class="sub">{len(R)} retter</p></div>'
-            '<nav><a href="../">Ukas middager →</a></nav></header>'
+            '<nav><a href="../">Ukas middager →</a><a href="../bakst/">Bakst →</a></nav></header>'
             '<input type="search" id="sok" placeholder="Søk på nummer eller navn" aria-label="Søk på nummer eller navn">'
             f'<div class="nrliste">{liste}</div><div class="rec">{kort}</div>'
             f'</main>{UP_KNAPP}<script>{js}</script></body></html>')
+
+
+def bakst_side():
+    """Egen side for bakst. Ingen oppskrifter ennå."""
+    return (head("Ukemeny – bakst", "../")
+            + '<header class="top"><img class="logo" src="../icon.svg" alt="">'
+            '<div><h1>Bakst</h1></div>'
+            '<nav><a href="../">Ukas middager →</a><a href="../oppskrifter/">Oppskrifter →</a></nav></header>'
+            '<p class="card" style="margin-top:20px">Ingen oppskrifter ennå.</p>'
+            "</main><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js');</script></body></html>")
 
 
 def week_page(w, slug, p, alle, uker=""):
@@ -227,7 +237,7 @@ def week_page(w, slug, p, alle, uker=""):
     return (head("Ukemeny – " + dato, p)
             + f'<header class="top" id="top"><img class="logo" src="{p}icon.svg" alt="">'
             f'<div><h1>Ukas middager</h1><p class="sub"><span>{e(dato)}</span>' + (f" · <span>{e(felles)}</span>" if felles else "") + '</p></div>'
-            f'<nav><a href="{p}oppskrifter/">Oppskrifter →</a><a href="{alle}">Alle uker →</a></nav></header>'
+            f'<nav><a href="{p}oppskrifter/">Oppskrifter →</a><a href="{p}bakst/">Bakst →</a><a href="{alle}">Alle uker →</a></nav></header>'
             f'<div class="days{n_cls}" style="--n:{len(D)}">{tiles}</div>'
             f'<details class="card" id="handle"><summary>Handleliste {CHEVRON}</summary><div class="exp"><a class="btn" href="https://api.getbring.com/rest/bringrecipes/deeplink?url={BASE}{slug}/handleliste/&amp;source=web&amp;baseQuantity=1&amp;requestedQuantity=1">Send til Bring!</a></div><div class="shop">{shop}</div></details>'
             f'<h2>Oppskrifter</h2><div class="rec">{rec}</div>{uker}'
@@ -287,6 +297,8 @@ def main():
     open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(week_page(w, slug, "", "#uker", uker))
     os.makedirs(os.path.join(out, "oppskrifter"), exist_ok=True)
     open(os.path.join(out, "oppskrifter", "index.html"), "w", encoding="utf-8").write(oppskrift_side(lib))
+    os.makedirs(os.path.join(out, "bakst"), exist_ok=True)
+    open(os.path.join(out, "bakst", "index.html"), "w", encoding="utf-8").write(bakst_side())
     open(os.path.join(out, "manifest.webmanifest"), "w", encoding="utf-8").write(
         json.dumps(MANIFEST, ensure_ascii=False, indent=1))
     open(os.path.join(out, "sw.js"), "w", encoding="utf-8").write(SW)
