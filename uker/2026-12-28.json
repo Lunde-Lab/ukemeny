@@ -8,10 +8,9 @@
     {"dag": "Fredag 1.1", "personer": "4 voksne, 2 barn", "nr": 20}
   ],
   "handleliste": {
-    "Kjøtt og fisk": [["Laksefilet", "ca. 450 g"], ["Svinekotelett", "1 stk"], ["Kjøttdeig", "ca. 1,1 kg"], ["Fiskepinner", "ca. 15 stk"], ["Kalkunbryst", "ca. 1,5 kg"], ["Svinefilet", "ca. 200 g"]],
-    "Frukt og grønt": [["Brokkoli", "1 stk"], ["Sitron", "1 stk"], ["Løk", "3 stk"], ["Gulrøtter", "6 stk"], ["Hvitløk", "1 stk"], ["Salat", "1 stk"], ["Tomater", "3 stk"], ["Agurk", "1 stk"], ["Poteter", "12 middels store"], ["Rosenkål", "ca. 750 g"], ["Sjampinjong", "ca. 600 g"], ["Sjalottløk", "2 stk"]],
-    "Meieri": [["Rømme", "2 begre"], ["Revet ost", "2 poser"], ["Smør", "ca. 300 g"], ["Melk", "ca. 1,1 l"], ["Fløte", "ca. 4,5 dl"]],
-    "Brød og bakst": [["Lefser", "8 stk"]],
-    "Tørrvarer og hermetikk": [["Ris", "4 dl"], ["Pasta", "ca. 400 g"], ["Hakkede tomater", "3 bokser"], ["Tomatpuré", "1 liten boks"], ["Kidneybønner", "2 bokser"], ["Mais", "1 boks"], ["Tacosaus", "1 glass"], ["Oksekraft", "6 dl"], ["Lasagneplater", "1 pakke"]]
+    "Kjøtt og fisk": [["Kalkunbryst", "ca. 1,5 kg"], ["Svinefilet", "ca. 200 g"], ["Kjøttdeig", "ca. 600 g"]],
+    "Frukt og grønt": [["Løk", "2 stk"], ["Gulrøtter", "3 stk"], ["Poteter", "12 middels store"], ["Rosenkål", "ca. 750 g"], ["Sjampinjong", "ca. 600 g"], ["Sjalottløk", "2 stk"]],
+    "Meieri": [["Revet ost", "1 pose"], ["Smør", "ca. 300 g"], ["Melk", "ca. 1,1 l"], ["Fløte", "ca. 4,5 dl"]],
+    "Tørrvarer og hermetikk": [["Hakkede tomater", "2 bokser"], ["Tomatpuré", "1 liten boks"], ["Oksekraft", "6 dl"], ["Lasagneplater", "1 pakke"]]
   }
 }
