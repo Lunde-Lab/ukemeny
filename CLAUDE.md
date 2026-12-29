@@ -9,6 +9,9 @@ Middagsplaner som statiske sider på GitHub Pages. Data ligger i `uker/*.json`, 
 - **Stjerne:** når brukeren sier at barna likte en rett, sett `"stjerne": true`, bygg, commit og push. Stjernen vises på siden. Fjern den med `false` hvis brukeren angrer.
 - **Likte ikke:** retter med `"likte_ikke": true` skal ikke foreslås igjen. Sett det når brukeren sier at barna ikke liker en rett.
 
+## Bakst
+`bakst.json` er egne oppskrifter for siden `docs/bakst/`, uten nummer og adskilt fra middagene. Bananmuffins med 1 egg er et bevisst unntak fra regelen om mat uten egg. Unntaket gjelder bare den oppskriften.
+
 ## Lage ny uke
 1. Spør bare om det som mangler: hvilke dager. Antall personer er alltid **2 voksne og yngste barn** (`"2 voksne, 1 barn"`), med mindre brukeren sier at eldste barn er med (da `"2 voksne, 2 barn"`, og husk at begge barna tåler ikke nøtter). Ikke spør om antall personer.
    Se først i `oppskrifter.json`: foreslå gjerne stjernemerkede retter og retter som ikke er brukt på en stund (se hvilke `nr` ukefilene viser til), og gjenbruk oppskriften i stedet for å lage ny. Passer ikke mengdene til antall personer (se `personer`), skaler dem i handlelisten, og sjekk at alternativet for allergisk voksen fortsatt passer. Lag nye retter bare når biblioteket ikke har noe passende.

@@ -183,13 +183,17 @@ def oppskrift_side(lib):
             f'</main>{UP_KNAPP}<script>{js}</script></body></html>')
 
 
-def bakst_side():
-    """Egen side for bakst. Ingen oppskrifter ennå."""
+def bakst_side(bakst):
+    """Egen side for bakst, fra bakst.json."""
+    kort = "".join(
+        f"<article class='card c{i % 7}'><h3>{e(r['rett'])}</h3>"
+        f"<p class='meta'>{e(r['tid'])} · {e(r['antall'])}</p>" + innhold(r) + "</article>"
+        for i, r in enumerate(bakst))
     return (head("Ukemeny – bakst", "../")
             + '<header class="top"><img class="logo" src="../icon.svg" alt="">'
             '<div><h1>Bakst</h1></div>'
             '<nav><a href="../">Ukas middager →</a><a href="../oppskrifter/">Oppskrifter →</a></nav></header>'
-            '<p class="card" style="margin-top:20px">Ingen oppskrifter ennå.</p>'
+            f'<div class="rec" style="margin-top:20px">{kort}</div>'
             "</main><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js');</script></body></html>")
 
 
@@ -298,7 +302,8 @@ def main():
     os.makedirs(os.path.join(out, "oppskrifter"), exist_ok=True)
     open(os.path.join(out, "oppskrifter", "index.html"), "w", encoding="utf-8").write(oppskrift_side(lib))
     os.makedirs(os.path.join(out, "bakst"), exist_ok=True)
-    open(os.path.join(out, "bakst", "index.html"), "w", encoding="utf-8").write(bakst_side())
+    open(os.path.join(out, "bakst", "index.html"), "w", encoding="utf-8").write(
+        bakst_side(json.load(open(os.path.join(root, "bakst.json"), encoding="utf-8"))))
     open(os.path.join(out, "manifest.webmanifest"), "w", encoding="utf-8").write(
         json.dumps(MANIFEST, ensure_ascii=False, indent=1))
     open(os.path.join(out, "sw.js"), "w", encoding="utf-8").write(SW)
