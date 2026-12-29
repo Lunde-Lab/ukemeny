@@ -465,5 +465,37 @@
    "Legg kjøttsaus, plater og hvit saus lagvis i en form. Avslutt med hvit saus og ost.",
    "Stek i ca. 35–40 minutter, til lasagnen er gyllen og gjennomvarm."
   ]
+ },
+ {
+  "nr": 21,
+  "rett": "Kalkunbryst med hasselbackpoteter, rosenkål og soppstuing",
+  "stjerne": false,
+  "likte_ikke": false,
+  "tid": "ca. 2 timer",
+  "personer": "2 voksne, 2 barn",
+  "alternativ": "Svinefilet sous vide med samme tilbehør",
+  "ingredienser": [
+   "Ca. 1 kg kalkunbryst",
+   "Ca. 200 g svinefilet",
+   "8 middels store poteter",
+   "50 g smør til potetene",
+   "500 g rosenkål",
+   "400 g sjampinjong",
+   "1 sjalottløk",
+   "2 ss smør og 2 ss hvetemel",
+   "3 dl melk og fløte",
+   "Smør til rosenkålen og bruning",
+   "Salt, pepper og timian"
+  ],
+  "steg": [
+   "2 timer før servering: salt og pepre svinefileten, legg den i pose med litt smør og timian, og ha den i vannbad på 60 °C i 1,5–2 timer.",
+   "1 t 45 min før: stek kalkunbrystet ved 180 °C i ca. 1 time og 15 minutter, til kjernetemperaturen er 68 °C. Dekk med folie mot slutten hvis det blir mørkt.",
+   "1 time før: skjær tette snitt i potetene, men ikke helt gjennom. Pensle med smeltet smør og salt.",
+   "50 minutter før: stek potetene i airfryer på 180 °C i ca. 40 minutter. Pensle én gang til halvveis. Stek i to omganger hvis de ikke får plass i ett lag.",
+   "35 minutter før: skjær soppen i skiver og finhakk løken. Stek soppen i smør til væsken har kokt inn, og tilsett løken mot slutten. Dryss over mel, rør inn melk og fløte litt om gangen, la småkoke i 5 minutter og smak til.",
+   "20 minutter før: pakk kalkunen inn i folie og la den hvile i 20 minutter.",
+   "15 minutter før: kok rosenkålen i saltet vann i 6–8 minutter og vend i smør.",
+   "5 minutter før: tørk svinefileten godt og brun den i en veldig varm panne med smør, ca. 1 minutt per side."
+  ]
  }
 ]
