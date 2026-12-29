@@ -25,7 +25,7 @@ CSS = """
 *{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--t);font:500 16px/1.5 ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif}
 a{color:inherit}
-main{max-width:1280px;margin:auto;padding:max(24px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 64px max(16px,env(safe-area-inset-left))}
+main{max-width:1280px;margin:auto;padding:max(24px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 96px max(16px,env(safe-area-inset-left))}
 .top{display:flex;align-items:center;gap:12px}.top>div{min-width:0}
 .logo{width:44px;height:44px;border-radius:11px}
 h1{margin:0;font-size:28px;line-height:1.1;font-weight:900}
@@ -76,6 +76,10 @@ ul,ol{margin:0;padding-left:22px}li{margin-bottom:6px}
 .exp button,.exp .btn{display:inline-flex;align-items:center;text-decoration:none;min-height:44px;border:0;border-radius:999px;padding:0 20px;background:var(--t);color:var(--bg);font-family:inherit;font-weight:800;font-size:15px;cursor:pointer}
 .exp .sek{background:transparent;color:var(--t);box-shadow:inset 0 0 0 2px var(--l)}
 .exp small{flex-basis:100%;color:var(--m);font-size:13px;font-weight:600}
+li label{display:block;position:relative;padding-left:30px;cursor:pointer}li label input{position:absolute;left:0;top:2px}
+ul.kryss{list-style:none;padding-left:0}
+.vake{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));min-height:52px;border:1px solid var(--l);border-radius:999px;padding:0 20px;background:var(--c);color:var(--t);font-family:inherit;font-weight:800;font-size:15px;box-shadow:0 4px 16px rgba(0,0,0,.2);cursor:pointer}
+.vake[hidden]{display:none}.vake[aria-pressed=true]{background:var(--t);color:var(--bg)}
 .uker{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 .uker a{display:block;font-weight:800;text-decoration:none;padding:16px 20px}
 """.replace("%MORK%", mork).replace("%LYS%", lys)
@@ -146,8 +150,22 @@ def head(title, p):
 
 
 def innhold(r):
-    return ("<h4>Ingredienser</h4><ul>" + "".join(f"<li>{e(x)}</li>" for x in r["ingredienser"])
-            + "</ul><h4>Fremgangsmåte</h4><ol>" + "".join(f"<li>{e(x)}</li>" for x in r["steg"]) + "</ol>")
+    """Ingredienser og steg med avkryssingsbokser."""
+    punkter = lambda x: "".join(f"<li><label><input type='checkbox'><span>{e(t)}</span></label></li>" for t in x)
+    return ("<h4>Ingredienser</h4><ul class='kryss'>" + punkter(r["ingredienser"])
+            + "</ul><h4>Fremgangsmåte</h4><ol>" + punkter(r["steg"]) + "</ol>")
+
+
+# Knapp som holder skjermen våken mens man lager mat. Skjules der nettleseren ikke støtter det.
+# Låsen slippes når siden skjules, så den hentes på nytt når siden vises igjen.
+VAKE_KNAPP = '<button class="vake" id="vake" type="button" aria-pressed="false" hidden>Skjerm alltid på</button>'
+
+VAKE_JS = ("(function(){var b=document.getElementById('vake'),on=false,l=null;if(!('wakeLock' in navigator))return;b.hidden=false;"
+           "function vis(){b.setAttribute('aria-pressed',on);b.textContent=on?'✓ Skjerm alltid på':'Skjerm alltid på'}"
+           "function hent(){navigator.wakeLock.request('screen').then(function(x){if(!on||l){x.release();return}l=x;"
+           "x.addEventListener('release',function(){l=null})}).catch(function(){on=false;vis()})}"
+           "b.onclick=function(){on=!on;vis();if(on)hent();else if(l)l.release()};"
+           "document.addEventListener('visibilitychange',function(){if(on&&!l&&document.visibilityState==='visible')hent()})})();")
 
 
 UP_JS = ("var u=document.getElementById('up');function v(){u.classList.toggle('vis',scrollY>500)}"
@@ -173,14 +191,14 @@ def oppskrift_side(lib):
     js = ("var q=document.getElementById('sok');q.oninput=function(){var t=q.value.trim().toLowerCase();"
           "document.querySelectorAll('[data-s]').forEach(function(a){"
           "a.hidden=/^[0-9]+$/.test(t)?a.dataset.s.split(' ')[0]!==t:!a.dataset.s.includes(t)})};"
-          + UP_JS + "if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js');")
+          + UP_JS + VAKE_JS + "if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js');")
     return (head("Ukemeny – oppskrifter", "../")
             + '<header class="top" id="top"><img class="logo" src="../icon.svg" alt="">'
             f'<div><h1>Oppskrifter</h1><p class="sub">{len(R)} retter</p></div>'
             '<nav><a href="../">Ukas middager →</a><a href="../bakst/">Bakst →</a></nav></header>'
             '<input type="search" id="sok" placeholder="Søk på nummer eller navn" aria-label="Søk på nummer eller navn">'
             f'<div class="nrliste">{liste}</div><div class="rec">{kort}</div>'
-            f'</main>{UP_KNAPP}<script>{js}</script></body></html>')
+            f'</main>{VAKE_KNAPP}{UP_KNAPP}<script>{js}</script></body></html>')
 
 
 def bakst_side(bakst):
@@ -194,7 +212,8 @@ def bakst_side(bakst):
             '<div><h1>Bakst</h1></div>'
             '<nav><a href="../">Ukas middager →</a><a href="../oppskrifter/">Oppskrifter →</a></nav></header>'
             f'<div class="rec" style="margin-top:20px">{kort}</div>'
-            "</main><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js');</script></body></html>")
+            f"</main>{VAKE_KNAPP}<script>{VAKE_JS}"
+            "if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js');</script></body></html>")
 
 
 def week_page(w, slug, p, alle, uker=""):
@@ -234,7 +253,7 @@ def week_page(w, slug, p, alle, uker=""):
 
     js = ("function o(){if(location.hash==='#handle')document.getElementById('handle').open=true}"
           "addEventListener('hashchange',o);o();"
-          + UP_JS +
+          + UP_JS + VAKE_JS +
           f"if('serviceWorker' in navigator)navigator.serviceWorker.register('{p}sw.js');")
 
     n_cls = " n7" if len(D) > 5 else ""
@@ -245,7 +264,7 @@ def week_page(w, slug, p, alle, uker=""):
             f'<div class="days{n_cls}" style="--n:{len(D)}">{tiles}</div>'
             f'<details class="card" id="handle"><summary>Handleliste {CHEVRON}</summary><div class="exp"><a class="btn" href="https://api.getbring.com/rest/bringrecipes/deeplink?url={BASE}{slug}/handleliste/&amp;source=web&amp;baseQuantity=1&amp;requestedQuantity=1">Send til Bring!</a></div><div class="shop">{shop}</div></details>'
             f'<h2>Oppskrifter</h2><div class="rec">{rec}</div>{uker}'
-            f'</main>{UP_KNAPP}<script>{js}</script></body></html>')
+            f'</main>{VAKE_KNAPP}{UP_KNAPP}<script>{js}</script></body></html>')
 
 
 BASE = "https://lunde-lab.github.io/ukemeny/"
