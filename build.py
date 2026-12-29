@@ -78,7 +78,7 @@ ul,ol{margin:0;padding-left:22px}li{margin-bottom:6px}
 .exp small{flex-basis:100%;color:var(--m);font-size:13px;font-weight:600}
 li label{display:block;position:relative;padding-left:30px;cursor:pointer}li label input{position:absolute;left:0;top:2px}
 ul.kryss{list-style:none;padding-left:0}
-.vake{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));min-height:52px;border:1px solid var(--l);border-radius:999px;padding:0 20px;background:var(--c);color:var(--t);font-family:inherit;font-weight:800;font-size:15px;box-shadow:0 4px 16px rgba(0,0,0,.2);cursor:pointer}
+.vake{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));min-height:40px;border:1px solid var(--l);border-radius:999px;padding:0 14px;background:var(--c);color:var(--t);font-family:inherit;font-weight:800;font-size:13px;box-shadow:0 4px 16px rgba(0,0,0,.2);cursor:pointer}
 .vake[hidden]{display:none}.vake[aria-pressed=true]{background:var(--t);color:var(--bg)}
 .antall{display:flex;align-items:center;gap:12px;margin-top:14px;font-weight:800}
 .antall button{width:44px;height:44px;border:0;border-radius:50%;background:var(--t);color:var(--bg);font:inherit;font-size:22px;cursor:pointer;touch-action:manipulation}
@@ -188,7 +188,9 @@ ANTALL_JS = ("addEventListener('click',function(ev){var k=ev.target.closest('.an
 # Låsen slippes når siden skjules, så den hentes på nytt når siden vises igjen.
 VAKE_KNAPP = '<button class="vake" id="vake" type="button" aria-pressed="false" hidden>Skjerm alltid på</button>'
 
-VAKE_JS = ("(function(){var b=document.getElementById('vake'),on=false,l=null;if(!('wakeLock' in navigator))return;b.hidden=false;"
+VAKE_JS = ("(function(){var b=document.getElementById('vake'),on=false,l=null;if(!('wakeLock' in navigator))return;"
+           "var r=document.querySelector('.rec');function syn(){b.hidden=r.getBoundingClientRect().top>innerHeight*.6}"
+           "addEventListener('scroll',syn,{passive:true});addEventListener('resize',syn);syn();"
            "function vis(){b.setAttribute('aria-pressed',on);b.textContent=on?'✓ Skjerm alltid på':'Skjerm alltid på'}"
            "function hent(){navigator.wakeLock.request('screen').then(function(x){if(!on||l){x.release();return}l=x;"
            "x.addEventListener('release',function(){l=null})}).catch(function(){on=false;vis()})}"
