@@ -67,5 +67,29 @@
    "Ta av lokket, skru ned til 200 °C og stek i 10–15 minutter til skorpen er gyllen og sprø.",
    "Avkjøl på rist."
   ]
+ },
+ {
+  "rett": "Focaccia",
+  "tid": "ca. 2 timer",
+  "antall": "langpanne ved 10 personer",
+  "justerbar": true,
+  "personer": "10 personer",
+  "ingredienser": [
+   "1000 g hvetemel",
+   "12 g tørrgjær",
+   "3 ts flaksalt",
+   "6 dl lunkent vann",
+   "1 dl olivenolje til deigen",
+   "1 dl olivenolje til toppen",
+   "Flaksalt og frisk rosmarin på toppen"
+  ],
+  "steg": [
+   "Bland mel, gjær og salt.",
+   "Tilsett vann og olje, og elt i 10 minutter til deigen er smidig. La heve i ca. 30 minutter.",
+   "Trykk deigen utover på et stekebrett med bakepapir. Hell over olje, trykk mange hull med fingrene og dryss på flaksalt og rosmarin.",
+   "La heve i ca. 45 minutter.",
+   "Stek midt i ovnen på 225 °C i ca. 25 minutter.",
+   "Avkjøl på rist."
+  ]
  }
 ]

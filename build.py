@@ -242,7 +242,7 @@ def bakst_side(bakst):
             '<div><h1>Bakst</h1></div>'
             '<nav><a href="../">Ukas middager →</a><a href="../oppskrifter/">Oppskrifter →</a></nav></header>'
             f'<div class="rec" style="margin-top:20px">{kort}</div>'
-            f"</main>{VAKE_KNAPP}<script>{VAKE_JS}"
+            f"</main>{VAKE_KNAPP}<script>{VAKE_JS}{ANTALL_JS}"
             "if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js');</script></body></html>")
 
 
