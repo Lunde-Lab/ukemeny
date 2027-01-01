@@ -445,18 +445,19 @@
  {
   "nr": 20,
   "rett": "Lasagne",
+  "justerbar": true,
   "stjerne": false,
   "likte_ikke": false,
   "tid": "ca. 1 time",
-  "personer": "2 voksne, 2 barn",
+  "personer": "4 voksne, 2 barn",
   "alternativ": "Samme",
   "ingredienser": [
-   "400 g kjøttdeig",
-   "1 løk og 2 gulrøtter",
-   "1 boks hakkede tomater og 2 ss tomatpuré",
+   "600 g kjøttdeig",
+   "2 løk og 3 gulrøtter",
+   "2 bokser hakkede tomater og 3 ss tomatpuré",
    "Tørre lasagneplater",
-   "40 g smør, 4 ss hvetemel og 5 dl melk",
-   "Ca. 150 g revet ost",
+   "60 g smør, 6 ss hvetemel og 7,5 dl melk",
+   "Ca. 225 g revet ost",
    "Olje, salt og pepper"
   ],
   "steg": [
