@@ -510,5 +510,29 @@
    "15 minutter før: kok rosenkålen i saltet vann i 6–8 minutter og vend i smør.",
    "5 minutter før: tørk svinefileten godt og brun den i en veldig varm panne med smør, ca. 1 minutt per side."
   ]
- }
+ },
+  {
+    "nr": 22,
+    "rett": "Fiskeboller i hvit saus med poteter og gulrot",
+    "stjerne": false,
+    "likte_ikke": false,
+    "tid": "ca. 30 min",
+    "personer": "2 voksne, 1 barn",
+    "alternativ": "Kjøttboller i hvit saus med samme tilbehør",
+    "ingredienser": [
+      "1 boks fiskeboller (ca. 800 g)",
+      "Ca. 200 g kjøttboller",
+      "Ca. 750 g poteter",
+      "4 gulrøtter",
+      "Hvit saus: 3 ss smør, 3 ss hvetemel og 5 dl melk (gjerne litt av kraften fra fiskebollene)",
+      "Salt, pepper og muskat"
+    ],
+    "steg": [
+      "Kok potetene møre. Skjær gulrøttene i skiver og kok dem i ca. 8 minutter.",
+      "Smelt smøret i en kjele, rør inn melet og spe med melk litt etter litt. La sausen småkoke i ca. 5 minutter, og smak til med salt, pepper og muskat.",
+      "Del sausen i to kjeler. Varm fiskebollene forsiktig i den ene uten å la det koke.",
+      "Stek kjøttbollene i en panne til de er gjennomvarme, og vend dem i den andre sausen.",
+      "Server med poteter og gulrot."
+    ]
+  }
 ]

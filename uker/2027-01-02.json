@@ -1,0 +1,14 @@
+{
+  "tittel": "Ukemeny 2.–4. jan",
+  "dager": [
+    {"dag": "Lørdag 2.1", "personer": "2 voksne, 2 barn", "nr": 5},
+    {"dag": "Søndag 3.1", "personer": "2 voksne, 2 barn", "nr": 11},
+    {"dag": "Mandag 4.1", "personer": "2 voksne, 1 barn", "nr": 22}
+  ],
+  "handleliste": {
+    "Kjøtt og fisk": [["Skinke", "ca. 200 g"], ["Kyllingfilet", "ca. 300 g"], ["Biffstrimler", "ca. 150 g"], ["Fiskeboller", "1 boks (ca. 800 g)"], ["Kjøttboller", "ca. 200 g"]],
+    "Frukt og grønt": [["Paprika", "2 stk"], ["Løk", "1 stk"], ["Gulrøtter", "6 stk"], ["Poteter", "ca. 750 g"]],
+    "Meieri": [["Revet ost", "ca. 250 g"], ["Smør", "3 ss"], ["Melk", "5 dl"]],
+    "Tørrvarer og hermetikk": [["Pizzabunner", "2 stk"], ["Pizzasaus", "1 boks"], ["Mais", "1 liten boks"], ["Ris", "4 dl"], ["Hakkede tomater", "1 boks"]]
+  }
+}
