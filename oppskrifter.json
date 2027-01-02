@@ -91,19 +91,20 @@
   "rett": "Pizza med skinke og ost",
   "stjerne": true,
   "likte_ikke": false,
-  "tid": "ca. 20 min",
+  "tid": "ca. 30 min",
   "personer": "2 voksne, 2 barn",
   "alternativ": "Samme",
   "ingredienser": [
    "1 ferdig pizzabunn",
-   "Pizzasaus",
+   "Pizzasaus: ½ boks hakkede tomater, 1 liten gulrot, 1 ss olje, 1 ts oregano, ½ ts sukker, salt og pepper",
    "Ca. 100 g skinke",
    "Ca. 125 g revet ost",
    "Valgfritt: mais"
   ],
   "steg": [
    "Sett ovnen på temperaturen som står på pizzabunnen.",
-   "Smør på saus og fordel skinke, ost og eventuelt grønnsaker.",
+   "Riv gulroten fint og fres den i olje i en liten kjele i et par minutter. Tilsett tomater, oregano, sukker, salt og pepper, og la det småkoke i ca. 10 minutter til sausen er tykk. Kjør den gjerne glatt med stavmikser.",
+      "Smør på saus og fordel skinke, ost og eventuelt grønnsaker.",
    "Stek som anvist på pakken, til osten er gyllen."
   ]
  },
